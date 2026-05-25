@@ -13,6 +13,14 @@ This skill takes source material about a piece of equipment — manuals, PDFs, s
 
 Before writing any card copy, read `references/card-design-guide.md` for the full card type definitions, color system, layout anatomy, writing style rules, and placeholder templates.
 
+All card copy must be written in the Make Nashville voice. Invoke the `voice-of-make-nashville` skill (via the Skill tool) for the full voice and tone guide. The key voice principles for cards:
+
+- **Friendly. Direct. Competent. Slightly nerdy.** No corporate speak, no buzzwords, no patronizing explanations.
+- **Plain language over jargon.** Define acronyms. Assume mixed skill levels.
+- **Safety tone is calm, clear, non-shaming, and direct.** Never mock unsafe behavior. Emphasize PPE. Encourage asking a shop lead if uncertain.
+- **"Here's how you'd actually do this in the shop" framing.** Cards reflect how this specific space works, not generic instructions.
+- **Accessible.** Avoid ableist language. Use clear step sequencing. No emoji spam (emoji prefixes on card lines are functional, not decorative).
+
 ---
 
 ## Workflow
@@ -35,11 +43,11 @@ If source material is provided, read it thoroughly. Extract:
 - File formats, software, or connectivity info (for digital fabrication tools)
 - Specifications that affect usage (bed size, material compatibility, power requirements)
 
-If the source material is a URL, use `web_fetch` to retrieve it. If it's a product name, use `web_search` to find the manufacturer's documentation and support pages. Prioritize the manufacturer's official manual and support documentation over third-party reviews.
+If the source material is a URL, use `WebFetch` to retrieve it. If it's a product name, use `WebSearch` to find the manufacturer's documentation and support pages. Prioritize the manufacturer's official manual and support documentation over third-party reviews.
 
 ### Step 2: Ask Clarifying Questions
 
-Don't assume — ask. The goal is to produce cards that reflect how *this specific shop* uses the equipment, not generic instructions. Use the `ask_user_input` tool for bounded questions and prose questions for open-ended ones.
+Don't assume; ask. The goal is to produce cards that reflect how *this specific shop* uses the equipment, not generic instructions. Use the `AskUserQuestion` tool for bounded questions with discrete options, and prose questions inline for open-ended ones.
 
 **Always ask:**
 
@@ -63,11 +71,11 @@ Don't assume — ask. The goal is to produce cards that reflect how *this specif
 Write card copy following the style rules in `references/card-design-guide.md`:
 
 - **One sentence per point.** Lead with an action verb.
-- **Emoji prefix** on each line for visual scanning.
+- **Emoji prefix** on each line for visual scanning. The emoji is the bullet; do not put a hyphen, asterisk, or other list marker in front of it.
 - **3–6 points per card.** If you have more, split across cards or prioritize ruthlessly.
 - **Declarative and imperative.** "Clean the bed" not "You should make sure to clean the bed."
 - **No jargon without context.** If a term is necessary (e.g., "IPA" for isopropyl alcohol), spell it out on first use or parenthetically.
-- **Footer notes** in italics for soft guidance, Slack channels, or encouragement.
+- **Footer notes** in italics for soft guidance, Slack channels, or encouragement. These should feel collaborative and inviting, not institutional. Good: "Questions? Drop into #woodshop or grab a shop lead." Not: "For further assistance, please contact a designated shop representative."
 
 For maintenance cards, determine the right cadence by looking at the manufacturer's recommended intervals. Map tasks to weekly, monthly, or quarterly as appropriate. Not every machine needs all three — a simple tool might only need a weekly card.
 
@@ -81,62 +89,69 @@ Ask the user to review and flag:
 - Anything missing from their shop experience
 - Anything too detailed or unnecessary for a card (remember: the card is a summary, the QR code links to full documentation)
 - Ordering — the most important point should come first on each card
-- Tone — should match the space's culture (friendly but clear)
+- Tone — should match the Make Nashville voice (friendly, direct, competent, slightly nerdy; never corporate or patronizing)
 
 Iterate until the user is satisfied. Each revision should tighten copy, not expand it. If a card is getting long, suggest splitting it or moving detail to the linked documentation.
 
-### Step 5: Output Format
+### Step 5: Publish Wiki Copy and Create Short URLs
 
-The final deliverable has two parts: human-readable card copy and a machine-readable CSV for Canva Bulk Create.
+After the user approves the card copy, publish the wiki page and create short URLs.
 
-#### Part A: Card Copy (for review)
+#### Wiki Page
 
-Present clean, copy-pasteable text organized by card type:
+If the user wants wiki copy (published to Outline), use the `outline-publisher` skill to publish the page. The wiki page is the long-form version of the card content, linked via QR code.
 
+#### Short URLs via Shlink
+
+Create short URLs for each card using the Shlink API at `go.makenashville.org`. The API key is in the `SHLINK_API_KEY` environment variable.
+
+**Create a short URL:**
+```bash
+curl -s -X POST "https://go.makenashville.org/rest/v3/short-urls" \
+  -H "X-Api-Key: ${SHLINK_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "longUrl": "https://wiki.makenashville.org/s/shops/electronics-lab",
+    "customSlug": "electronics-lab",
+    "title": "Electronics Lab",
+    "crawlable": true,
+    "forwardQuery": false
+  }'
 ```
-## [CARD TYPE]: [MACHINE NAME]
 
-[Border color: #hex]
+**Slug conventions:**
+- Area overview: `[area-slug]` (e.g., `electronics-lab`)
+- Cleanup/after-use: `[area-slug]-cleanup` (e.g., `electronics-cleanup`)
+- Safety: `[area-slug]-safety` (e.g., `electronics-safety`)
+- Maintenance: `[area-slug]-maintenance` (e.g., `laser-maintenance`)
 
-- 🔴 Do not use until you have completed an orientation.
-- 💧 First task here.
-- 🎯 Second task here.
-- 📄 Third task here.
+If a slug already exists, the API returns the existing short URL. Check `longUrl` in the response and update it if the target has changed.
 
-*Footer note in italics.*
-
-QR: [url]
+**Check if a slug exists:**
+```bash
+curl -s "https://go.makenashville.org/rest/v3/short-urls/[slug]" \
+  -H "X-Api-Key: ${SHLINK_API_KEY}"
 ```
 
-#### Part B: CSV for Canva Bulk Create
+Once the short URLs are created, update the QR URL references in the card copy with the confirmed `go.makenashville.org/[slug]` URLs.
 
-After the user approves the card copy, generate a CSV file for each card type requested. Use the field names defined in `references/card-design-guide.md` under "Canva Bulk Create Field Mapping" as column headers.
+### Step 6: Enter the Cards in Canva
 
-**File naming:** `[machine-slug]-[card-type].csv` — write to the current working directory, or ask the user for a preferred output path.
+Ask the user whether to start from the master template or update an existing shop design:
 
-Examples:
-- `bambu-lab-p1s-monthly-maintenance.csv`
-- `bambu-lab-p1s-quarterly-maintenance.csv`
-- `laser-cutter-orientation.csv`
+- **Fresh copy of the master template.** Open https://www.canva.com/design/DAHCMy3CSPY/jPI6oKk2Vh9HhG39puJw-g/edit, choose **File → Make a copy**, and rename the copy after the shop or equipment (e.g., "Electronics Lab Signage", "Bambu Lab P1S Signage").
+- **Update the existing shop design.** Open the shop's existing Canva file and edit the cards in place.
 
-**CSV rules:**
-- One header row with field names, one data row per card
-- Emoji prefixes are included in text values (e.g., "🧹 Clean the bed")
-- Optional fields left blank if unused
-- Values containing commas must be quoted
-- Multiple machines can be batched as multiple rows in one CSV
+If unsure, ask which option fits this batch. New shop or equipment area: fresh copy. Refreshing or adding to an established shop: update existing.
 
-**After generating the CSV, instruct the user:**
+Then have the user enter the approved card copy directly into Canva:
 
-1. Open the matching Canva template
-2. Click **Bulk Create** in the left sidebar
-3. Click **Upload data** and select the CSV
-4. Connect each column to the corresponding text element in the template
-5. Click **Generate designs**
+1. For each card, pick the page in the template that matches the card type (orientation, after-every-use, weekly/monthly/quarterly maintenance, safety, store, feedback, skill up) and the size you need (full 8.5 × 11 or half 8.5 × 5.5). Duplicate that page if you need more than one of the same type.
+2. Type or paste each line from the approved copy into the corresponding text element. Keep the emoji prefix at the start of the line; do not add a hyphen or bullet character.
+3. Paste the `go.makenashville.org/[slug]` URL under the QR code and regenerate the QR if the template uses a live QR element.
+4. Fill the italic footer note exactly as drafted.
 
-Note: The first time using a template with Bulk Create, the user must manually connect CSV columns to Canva text elements. After that, Canva remembers the mapping for future uploads.
-
----
+Once all cards are entered, ask the user to spot-check ordering and tone in the live design before exporting for print.
 
 ## Key Principles
 
@@ -144,7 +159,7 @@ Note: The first time using a template with Bulk Create, the user must manually c
 
 **Write for the person standing at the machine.** They're holding material, wearing safety glasses, maybe a little impatient. Every word must earn its place.
 
-**Safety is non-negotiable, everything else is guidance.** Safety cards use bold, large text, red backgrounds, and imperative language. Other card types can be friendlier in tone.
+**Safety is non-negotiable, everything else is guidance.** Safety cards use bold, large text, red backgrounds, and imperative language. But even safety copy should be calm, clear, and non-shaming per the Make Nashville voice. "Wear safety glasses -- flying debris risk" not "FAILURE TO WEAR EYE PROTECTION MAY RESULT IN INJURY." Other card types can be friendlier in tone.
 
 **Maintenance tasks should be completable by any oriented member.** If a task requires specialized knowledge, note that on the card ("Ask a shop lead for help with this step") or move it to a quarterly/annual schedule handled by leads.
 
@@ -158,4 +173,6 @@ Note: The first time using a template with Bulk Create, the user must manually c
 - **Passive voice.** "The bed should be cleaned" → "Clean the bed."
 - **Assuming knowledge.** Not everyone knows what "tramming" means. Use plain language or add a brief parenthetical.
 - **Forgetting the footer.** The Slack channel callout and friendly reminder are part of the system — they create a feedback loop.
-- **Generic safety.** "Be careful" is useless. "Wear safety glasses — flying debris risk" is actionable.
+- **Generic safety.** "Be careful" is useless. "Wear safety glasses -- flying debris risk" is actionable.
+- **Corporate tone.** Cards that read like compliance documents get ignored. Write like a knowledgeable friend showing someone the ropes, not a legal department covering liability.
+- **Shaming language.** "Don't be the person who..." or "Obviously you should..." alienates people. Keep it direct and non-judgmental.

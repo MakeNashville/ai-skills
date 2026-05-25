@@ -3,7 +3,7 @@
   "skills": [
     {
       "name": "makerspace-signage-cards",
-      "description": "Convert equipment manuals and docs into print-ready makerspace signage cards for Canva Bulk Create",
+      "description": "Convert equipment manuals and docs into print-ready makerspace signage cards",
       "tags": ["signage", "canva", "makerspace", "printing"],
       "path": "skills/makerspace-signage-cards"
     },
@@ -12,6 +12,12 @@
       "description": "Publish markdown content with images to the Make Nashville Outline wiki",
       "tags": ["outline", "wiki", "documentation", "publishing"],
       "path": "skills/outline-publisher"
+    },
+    {
+      "name": "voice-of-make-nashville",
+      "description": "Apply Make Nashville's voice and tone for Slack messages, announcements, and community communications",
+      "tags": ["voice", "tone", "slack", "communication", "makerspace"],
+      "path": "skills/voice-of-make-nashville"
     }
   ]
 }
