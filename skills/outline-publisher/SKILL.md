@@ -67,7 +67,7 @@ If a matching collection exists, ask the user whether to:
 
 For any local images referenced in the markdown (matching `![alt](path)` patterns):
 
-1. **Get a pre-signed upload URL** — use `WebFetch` to POST to `https://wiki.makenashville.org/api/attachments.create` with `name`, `contentType`, and `size` fields. This requires the `OUTLINE_TOKEN` environment variable.
+1. **Get a pre-signed upload URL** — use `curl` via Bash to POST to `https://wiki.makenashville.org/api/attachments.create` with `name`, `contentType`, and `size` fields (WebFetch can't send POST requests). This requires the `OUTLINE_TOKEN` environment variable.
 2. **Upload the file to S3** — use `curl` via Bash to POST the file as multipart form data to the returned `uploadUrl`, including all S3 form fields.
 3. **Replace image references** — update the markdown to use the returned `attachment.url` instead of the local path.
 

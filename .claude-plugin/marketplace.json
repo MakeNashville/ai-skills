@@ -1,0 +1,35 @@
+{
+  "name": "make-nashville",
+  "owner": {
+    "name": "Make Nashville"
+  },
+  "metadata": {
+    "description": "Reusable Claude Code skills for Make Nashville members"
+  },
+  "plugins": [
+    {
+      "name": "makerspace-signage-cards",
+      "description": "Convert equipment manuals and docs into print-ready makerspace signage cards",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/makerspace-signage-cards"],
+      "keywords": ["signage", "qr-code", "makerspace", "printing"]
+    },
+    {
+      "name": "outline-publisher",
+      "description": "Publish markdown content with images to the Make Nashville Outline wiki",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/outline-publisher"],
+      "keywords": ["outline", "wiki", "documentation", "publishing"]
+    },
+    {
+      "name": "voice-of-make-nashville",
+      "description": "Apply Make Nashville's voice and tone for Slack messages, announcements, and community communications",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/voice-of-make-nashville"],
+      "keywords": ["voice", "tone", "slack", "communication", "makerspace"]
+    }
+  ]
+}
