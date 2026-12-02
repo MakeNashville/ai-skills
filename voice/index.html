@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Guide | Make Nashville</title>
+<meta name="description" content="Get any AI assistant to write in Make Nashville's voice: friendly, direct, safety-minded, slightly nerdy.">
+<link rel="icon" href="../logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Oswald:wght@500;700&display=swap">
+<style>
+:root {
+  --accent: #c8102e;
+  --accent-hover: #a00d24;
+  --link: #1e3385;
+  --text: #151517;
+  --text-muted: #595959;
+  --bg: #ffffff;
+  --bg-alt: #f0f0f0;
+  --border: #dddddd;
+  --footer: #151517;
+  --font-heading: "Oswald", Helvetica, Arial, sans-serif;
+  --font-body: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font-body); color: var(--text); background: var(--bg-alt); line-height: 1.6; }
+a { color: var(--link); }
+h1, h2 { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; line-height: 1.2; }
+h3, h4 { font-family: var(--font-heading); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; line-height: 1.3; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+code { background: var(--bg-alt); padding: .1em .35em; border-radius: 3px; font-size: .9em; overflow-wrap: anywhere; }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--text); color: #fff; padding: .5rem 1rem; z-index: 100; border-radius: 4px; }
+.skip-link:focus { top: 1rem; }
+
+.site-header { background: #fff; box-shadow: 0 1px 3px #00000014; position: sticky; top: 0; z-index: 50; }
+.site-header .inner { max-width: 900px; margin: 0 auto; padding: .75rem 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.site-header img { height: 40px; width: auto; display: block; }
+.site-header nav { margin-left: auto; display: flex; gap: 1.25rem; font-weight: 600; font-size: .9rem; }
+.site-header nav a { text-decoration: none; color: var(--text); padding: .25rem 0; border-bottom: 3px solid transparent; }
+.site-header nav a:hover { border-bottom-color: var(--border); }
+.site-header nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+main { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 0; }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: .5rem 0 .5rem; }
+.hero p { font-size: 1.1rem; margin: 0 0 1rem; max-width: 60ch; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem; margin: 0 0 1.5rem; }
+.panel > h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+.panel h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
+.panel h3:first-of-type { margin-top: .75rem; }
+.panel p, .panel li { max-width: 68ch; }
+.muted { color: var(--text-muted); font-size: .9rem; }
+
+.btn { display: inline-flex; align-items: center; gap: .4rem; padding: .65rem 1.2rem; border-radius: 4px; border: 2px solid var(--accent); font: 600 .9rem var(--font-body); cursor: pointer; background: #fff; color: var(--accent); text-decoration: none; }
+.btn:hover { background: #fdecef; }
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0 .25rem; }
+.status { min-height: 1.5em; font-size: .9rem; color: var(--text-muted); margin: .25rem 0 0; }
+
+.prompt { background: var(--bg-alt); border-left: 4px solid var(--accent); padding: .75rem 1rem; margin: .75rem 0; font-size: .95rem; overflow-wrap: anywhere; }
+
+.tools { display: grid; gap: 0; }
+.tool { border-top: 1px solid var(--border); padding-top: .25rem; }
+.tool:first-child { border-top: 0; }
+.tool ol { padding-left: 1.4rem; margin: .25rem 0 .5rem; }
+.tool li { margin-bottom: .3rem; }
+
+.guide h2 { font-size: 1.15rem; margin: 1.75rem 0 .4rem; }
+.guide h3 { font-size: 1rem; margin: 1.25rem 0 .3rem; }
+.guide h1 { display: none; }
+.guide ul, .guide ol { padding-left: 1.4rem; margin: .25rem 0 .75rem; }
+.guide hr { display: none; }
+.guide-body { max-height: 32rem; overflow: auto; border: 1px solid var(--border); border-radius: 4px; padding: 0 1rem 1rem; margin-top: .75rem; }
+
+.site-footer { background: var(--footer); color: #d0d0d0; margin-top: 2rem; }
+.site-footer .inner { max-width: 900px; margin: 0 auto; padding: 1.25rem 1rem; font-size: .85rem; }
+.site-footer a { color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: background-color .15s; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="https://makenashville.org"><img src="../logo.webp" alt="Make Nashville home" width="76" height="40"></a>
+    <nav aria-label="Tools">
+      <a href="../">Signage cards</a>
+      <a href="./" aria-current="page">Voice guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <h1 id="page-title">Make Nashville Voice</h1>
+    <p>Get any AI to write like Make Nashville: friendly, direct, safety-minded, and a little nerdy. Use it for Slack posts, announcements, wiki pages, or answering member questions.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="quick-heading">
+    <h2 id="quick-heading">Quick start, any AI</h2>
+    <p>Paste the guide at the start of a chat, then ask for what you need.</p>
+    <div class="actions">
+      <button type="button" class="btn btn--primary" id="copy-guide">Copy the voice guide</button>
+      <button type="button" class="btn" id="copy-prompt">Copy a short prompt</button>
+    </div>
+    <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+    <p>The short prompt is one line that points the AI at this guide:</p>
+    <p class="prompt" id="prompt-text"></p>
+    <p class="muted">It only works in AIs that can open links. If yours says it can't, paste the full guide instead.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="setup-heading">
+    <h2 id="setup-heading">Set it up once</h2>
+    <p>Save the guide in your AI tool so you don't have to paste it every time. Menu names drift, so look for something close if yours looks different.</p>
+
+    <div class="tools">
+      <div class="tool">
+        <h3>ChatGPT</h3>
+        <p>Best option: a custom GPT. Make it once, then share the link in Slack so other members can just open it. Making one needs a paid ChatGPT plan.</p>
+        <ol>
+          <li>Open <strong>GPTs</strong>, then <strong>Create</strong>, then the <strong>Configure</strong> tab.</li>
+          <li>Name it "Make Nashville Voice".</li>
+          <li>Paste the voice guide into <strong>Instructions</strong>.</li>
+          <li>Save it. To share it, choose <strong>Anyone with the link</strong>.</li>
+        </ol>
+        <p class="muted">No paid plan? Create a <strong>Project</strong> and paste the guide into its instructions. The guide is too long for ChatGPT's regular custom instructions.</p>
+      </div>
+
+      <div class="tool">
+        <h3>Claude</h3>
+        <p>Option 1: add it as a skill. Claude uses it automatically whenever you're writing for Make Nashville.</p>
+        <ol>
+          <li><a href="../voice-of-make-nashville.zip" download>Download the skill (.zip)</a>. Don't unzip it.</li>
+          <li>In Claude, go to <strong>Settings</strong>, then <strong>Capabilities</strong>, then <strong>Skills</strong>.</li>
+          <li>Choose <strong>Upload skill</strong> and pick the zip.</li>
+        </ol>
+        <p>Option 2: create a <strong>Project</strong> and paste the guide into its instructions.</p>
+      </div>
+
+      <div class="tool">
+        <h3>Gemini</h3>
+        <ol>
+          <li>Open the <strong>Gem manager</strong> and make a <strong>New Gem</strong>.</li>
+          <li>Name it "Make Nashville Voice" and paste the guide into <strong>Instructions</strong>.</li>
+          <li>Save it.</li>
+        </ol>
+      </div>
+
+      <div class="tool">
+        <h3>Claude Code</h3>
+        <p>Install the plugin from the Make Nashville marketplace:</p>
+        <p class="prompt"><code>/plugin install voice-of-make-nashville --marketplace MakeNashville/ai-skills</code></p>
+      </div>
+
+      <div class="tool">
+        <h3>Copilot, Perplexity, and everything else</h3>
+        <p>If the tool has custom instructions, a project, or a workspace prompt, paste the guide there. If not, paste it at the start of the chat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel guide" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">Read the guide</h2>
+    <p class="muted">This is exactly what the AI gets. Want to change it? Edit <a href="https://github.com/MakeNashville/ai-skills/blob/main/skills/voice-of-make-nashville/SKILL.md">the skill on GitHub</a> and every version here updates.</p>
+    <div class="guide-body" id="guide-body" tabindex="0" aria-label="Voice guide text">
+      <p>Loading the guide…</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    Made by and for <a href="https://makenashville.org">Make Nashville</a> members. Questions? Ask in Slack.
+  </div>
+</footer>
+
+<script>
+(() => {
+  const guideUrl = new URL("../voice.txt", location.href).href;
+  const prompt = `For everything you write in this chat, follow the Make Nashville voice guide at ${guideUrl}`;
+  const $ = (id) => document.getElementById(id);
+  $("prompt-text").textContent = prompt;
+  let guideText = "";
+
+  const status = (msg) => { $("copy-status").textContent = msg; };
+  const copy = async (text, label) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      status(`Copied ${label}. Paste it into your AI.`);
+    } catch {
+      status("Couldn't copy automatically. Select the text and copy it yourself.");
+    }
+  };
+  $("copy-guide").addEventListener("click", () => {
+    if (!guideText) return status("The guide is still loading. Try again in a second.");
+    copy(guideText, "the voice guide");
+  });
+  $("copy-prompt").addEventListener("click", () => copy(prompt, "the short prompt"));
+
+  const inline = (parent, text) => {
+    text.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
+      if (!part) return;
+      const node = i % 2 ? document.createElement("strong") : document.createTextNode(part);
+      if (i % 2) node.textContent = part;
+      parent.append(node);
+    });
+  };
+
+  const render = (md) => {
+    const root = document.createDocumentFragment();
+    let list = null;
+    md.split("\n").forEach((raw) => {
+      const line = raw.trimEnd();
+      const heading = line.match(/^(#{1,3})\s+(.*)/);
+      const bullet = line.match(/^[-*]\s+(.*)/);
+      const numbered = line.match(/^\d+\.\s+(.*)/);
+      if (bullet || numbered) {
+        const tag = bullet ? "UL" : "OL";
+        if (!list || list.tagName !== tag) { list = document.createElement(tag); root.append(list); }
+        const li = document.createElement("li");
+        inline(li, (bullet || numbered)[1]);
+        list.append(li);
+        return;
+      }
+      list = null;
+      if (heading) {
+        const h = document.createElement(`h${heading[1].length + 1}`);
+        inline(h, heading[2]);
+        root.append(h);
+      } else if (line && line !== "---") {
+        const p = document.createElement("p");
+        inline(p, line);
+        root.append(p);
+      }
+    });
+    return root;
+  };
+
+  fetch(guideUrl)
+    .then((r) => { if (!r.ok) throw new Error(); return r.text(); })
+    .then((text) => {
+      guideText = text;
+      $("guide-body").replaceChildren(render(text));
+    })
+    .catch(() => {
+      const p = document.createElement("p");
+      p.append("Couldn't load the guide. ");
+      const a = document.createElement("a");
+      a.href = guideUrl;
+      a.textContent = "Open it directly";
+      p.append(a, ".");
+      $("guide-body").replaceChildren(p);
+    });
+})();
+</script>
+</body>
+</html>

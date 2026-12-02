@@ -10,21 +10,35 @@ Reusable Claude Code skills for Make Nashville members. Browse the skills below 
 | [outline-publisher](skills/outline-publisher/) | Publish markdown content with images to the Make Nashville Outline wiki |
 | [voice-of-make-nashville](skills/voice-of-make-nashville/) | Apply Make Nashville's voice and tone for Slack messages, announcements, and community communications |
 
+## Web Tools
+
+Published to [makenashville.github.io/ai-skills](https://makenashville.github.io/ai-skills/) by `scripts/build-site.sh`. Run it locally and serve `_site/` to preview.
+
+- **Signage Card Maker** (`cards/`): turns card copy into print-ready signage in the Make Nashville template, with QR codes and go.makenashville.org short links. Cards can come from the `makerspace-signage-cards` skill, or from any AI using the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`).
+- **Voice Guide** (`voice/`): setup steps for using the `voice-of-make-nashville` skill in ChatGPT, Gemini, Claude, and other AI tools, plus a downloadable Claude skill.
+
 ## Installation
 
-Clone this repo somewhere persistent, then symlink the skill folders you want into your project's `.claude/skills/` directory:
+Each skill is its own plugin in the `make-nashville` marketplace. In Claude Code, install the ones you want:
 
-```bash
-git clone https://github.com/MakeNashville/ai-skills.git
-mkdir -p /path/to/your-project/.claude/skills
-ln -s "$(pwd)/ai-skills/skills/makerspace-signage-cards" \
-  /path/to/your-project/.claude/skills/makerspace-signage-cards
+```
+/plugin install makerspace-signage-cards --marketplace MakeNashville/ai-skills
+/plugin install outline-publisher --marketplace MakeNashville/ai-skills
+/plugin install voice-of-make-nashville --marketplace MakeNashville/ai-skills
 ```
 
-Symlinking (rather than copying) means updates to the marketplace propagate to every project that uses it. To remove a skill, delete the symlink.
+On Claude Code older than 2.1.275, add the marketplace first, then install by name:
+
+```
+/plugin marketplace add MakeNashville/ai-skills
+/plugin install makerspace-signage-cards@make-nashville
+```
+
+Get updates with `/plugin marketplace update make-nashville`. Remove a skill with `/plugin uninstall <name>`.
 
 ## Adding a New Skill
 
-1. Create a directory under `skills/` with a `SKILL.md` and optional `references/` subdirectory
-2. Add an entry to `manifest.json`
-3. Update the skills table in this README
+1. Create a directory under `skills/` with a `SKILL.md` (with `name` and `description` frontmatter) and optional `references/` subdirectory
+2. Add a plugin entry to `.claude-plugin/marketplace.json`
+3. Add the skill to the table and install list in this README
+4. Run `claude plugin validate --strict .` (CI runs this on every push and PR)

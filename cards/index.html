@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signage Cards | Make Nashville</title>
+<meta name="description" content="Make printable equipment signage cards for Make Nashville shops.">
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:ital,wght@0,300;0,400;0,700;0,800;1,300&family=Oswald:wght@500;700&display=swap">
+<style>
+:root {
+  --accent: #c8102e;
+  --accent-hover: #a00d24;
+  --link: #1e3385;
+  --text: #151517;
+  --text-muted: #595959;
+  --bg: #ffffff;
+  --bg-alt: #f0f0f0;
+  --border: #dddddd;
+  --footer: #151517;
+  --font-heading: "Oswald", Helvetica, Arial, sans-serif;
+  --font-body: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --card-heading: "Montserrat", Arial, sans-serif;
+  --card-body: "Open Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font-body); color: var(--text); background: var(--bg-alt); line-height: 1.5; }
+a { color: var(--link); }
+h1, h2 { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; line-height: 1.2; }
+h3, legend { font-family: var(--font-heading); font-weight: 500; text-transform: uppercase; letter-spacing: .03em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--text); color: #fff; padding: .5rem 1rem; z-index: 100; border-radius: 4px; }
+.skip-link:focus { top: 1rem; }
+
+.site-header { background: #fff; box-shadow: 0 1px 3px #00000014; position: sticky; top: 0; z-index: 50; }
+.site-header .inner { max-width: 1400px; margin: 0 auto; padding: .75rem 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.site-header img { height: 40px; width: auto; display: block; }
+.site-header h1 { font-size: 1.25rem; margin: 0; }
+.site-nav { flex: 1; display: flex; gap: 1.25rem; font-weight: 600; font-size: .9rem; }
+.site-nav a { text-decoration: none; color: var(--text); padding: .25rem 0; border-bottom: 3px solid transparent; }
+.site-nav a:hover { border-bottom-color: var(--border); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+.ai-help { background: #fdf2f4; border-left: 4px solid var(--accent); padding: .75rem; border-radius: 4px; margin: 0 0 1rem; font-size: .9rem; }
+.ai-help p { margin: 0 0 .5rem; }
+.ai-help ol { margin: 0 0 .6rem; padding-left: 1.2rem; }
+.toolbar { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+.btn { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.1rem; border-radius: 4px; border: 2px solid var(--accent); font: 600 .9rem var(--font-body); cursor: pointer; background: #fff; color: var(--accent); text-decoration: none; }
+.btn:hover { background: #fdecef; }
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn--small { padding: .3rem .6rem; font-size: .8rem; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+.layout { max-width: 1400px; margin: 0 auto; padding: 1rem; display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 1.5rem; align-items: start; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 1rem; }
+.editor { position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow: auto; }
+.editor h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+.intro { color: var(--text-muted); font-size: .9rem; margin: 0 0 1rem; }
+
+.card-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .4rem; }
+.card-list li { display: flex; gap: .25rem; align-items: stretch; }
+.card-list .select { flex: 1; text-align: left; border: 1px solid var(--border); background: #fff; border-radius: 4px; padding: .45rem .6rem; font: .85rem var(--font-body); cursor: pointer; display: flex; gap: .5rem; align-items: center; color: var(--text); }
+.card-list .select[aria-current="true"] { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); font-weight: 600; }
+.swatch { width: .8rem; height: .8rem; border-radius: 2px; flex: none; }
+.icon-btn { border: 1px solid var(--border); background: #fff; border-radius: 4px; width: 2rem; cursor: pointer; font-size: .9rem; color: var(--text); }
+.icon-btn:hover { background: var(--bg-alt); }
+.icon-btn[disabled] { opacity: .35; cursor: not-allowed; }
+
+fieldset { border: 1px solid var(--border); border-radius: 4px; padding: .75rem; margin: 0 0 1rem; }
+legend { padding: 0 .35rem; font-size: .95rem; }
+.field { display: grid; gap: .25rem; margin-bottom: .75rem; }
+.field:last-child { margin-bottom: 0; }
+.field label { font-weight: 600; font-size: .85rem; }
+.hint { font-size: .8rem; color: var(--text-muted); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+input[type="text"], input[type="url"], select, textarea { font: .95rem var(--font-body); padding: .45rem .55rem; border: 1px solid #8a8a8a; border-radius: 4px; width: 100%; color: var(--text); background: #fff; }
+textarea { resize: vertical; min-height: 9rem; line-height: 1.45; }
+.status { min-height: 1.4em; font-size: .85rem; color: var(--text-muted); margin: .5rem 0 0; }
+.shortlink { border: 1px dashed var(--border); border-radius: 4px; padding: .5rem .75rem; margin-bottom: .75rem; }
+.shortlink summary { cursor: pointer; font-weight: 600; font-size: .85rem; color: var(--link); }
+.shortlink[open] summary { margin-bottom: .6rem; }
+.prefixed { display: flex; align-items: stretch; border: 1px solid #8a8a8a; border-radius: 4px; overflow: hidden; }
+.prefixed span { background: var(--bg-alt); padding: .45rem .5rem; font-size: .85rem; color: var(--text-muted); white-space: nowrap; display: flex; align-items: center; }
+.prefixed input { border: 0; border-radius: 0; min-width: 0; }
+.prefixed:focus-within { outline: 3px solid var(--link); outline-offset: 2px; }
+.prefixed input:focus-visible { outline: none; }
+
+.preview h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+.pages { display: grid; gap: 1.5rem; justify-items: center; }
+.page-wrap { box-shadow: 0 2px 10px #0000002a; background: #fff; }
+
+.site-footer { background: var(--footer); color: #d0d0d0; margin-top: 2rem; }
+.site-footer .inner { max-width: 1400px; margin: 0 auto; padding: 1.25rem 1rem; font-size: .85rem; }
+.site-footer a { color: #fff; }
+
+dialog { border: none; border-radius: 4px; padding: 1.25rem; width: min(640px, calc(100vw - 32px)); box-shadow: 0 10px 40px #0005; }
+dialog::backdrop { background: #0008; }
+dialog h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-size: .8rem; }
+.dialog-actions { display: flex; gap: .5rem; justify-content: flex-end; margin-top: .75rem; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .editor { position: static; max-height: none; }
+}
+
+/* ---------- Printable cards (Canva template look) ---------- */
+.page { width: 8.5in; height: 11in; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+.card {
+  --c: #0099CC;
+  --body-size: 12.5pt;
+  --qr-w: 2.05in; --qr-h: 2.95in; --cta-1: 30pt; --cta-2: 15pt;
+  flex: 1 1 0; min-height: 0; margin: .12in .14in; border: .085in solid var(--c); border-radius: .1in;
+  padding: .17in .22in .3in; display: grid; row-gap: .06in;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "title" "notice" "body";
+  position: relative; font-family: var(--card-body); color: #111;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.card::after { content: ""; position: absolute; left: .22in; right: .22in; bottom: .14in; height: .035in; background: var(--c); }
+.card .title { grid-area: title; font: 700 14pt/1.2 var(--card-heading); text-transform: uppercase; margin: .02in 1.15in 0 0; min-height: .42in; overflow-wrap: anywhere; }
+.card .logo { position: absolute; top: .14in; right: .22in; width: .95in; height: auto; }
+.card .notice { grid-area: notice; font-weight: 700; font-size: calc(var(--body-size) * 1.05); line-height: 1.25; margin: 0 0 .1in; }
+.card .notice::before { content: ""; display: inline-block; width: .85em; height: .85em; border-radius: 50%; background: #D7193F; vertical-align: -.1em; margin-right: .3em; }
+.card .body { grid-area: body; font-size: var(--body-size); font-weight: 300; line-height: 1.3; overflow: hidden; min-height: 0; }
+.card .body ul { margin: 0; padding-left: 2.3em; }
+.card .body li { margin: 0 0 .85em; padding-left: .1em; }
+.card .body li.emoji { list-style: none; margin-left: -2.3em; padding-left: 0; }
+.card .body strong { font-weight: 700; }
+.card .body .footer-note { font-style: italic; margin: 1.2em 0 0; }
+.card .body .footer-note + .footer-note { margin-top: .9em; }
+.card .qr-spacer { float: right; width: 0; height: max(0px, calc(100% - var(--qr-h))); }
+.card .qr { float: right; clear: right; width: var(--qr-w); height: var(--qr-h); margin-left: .25in; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.card .qr-box { width: 100%; border: .065in solid var(--c); border-radius: .1in; padding: .08in .08in .03in; background: #fff; }
+.card .qr-box svg { display: block; width: 100%; height: auto; }
+.card .qr-url { font-size: 7.5pt; font-weight: 400; text-align: center; text-decoration: underline; margin-top: .03in; color: #111; overflow-wrap: anywhere; }
+.card .cta { text-align: center; font-family: var(--card-heading); color: #111; margin-top: .04in; }
+.card .cta-1 { font-weight: 800; font-size: var(--cta-1); line-height: 1; display: flex; align-items: center; justify-content: center; gap: .2in; }
+.card .cta-1::before, .card .cta-1::after { color: var(--c); font-size: .75em; font-weight: 400; }
+.card .cta-1::before { content: "\00BB"; }
+.card .cta-1::after { content: "\00AB"; }
+.card .cta-2 { font-weight: 600; font-size: var(--cta-2); line-height: 1.1; text-transform: uppercase; }
+
+.card:not(.card--full) .qr-url { font-size: 6.5pt; }
+.card--full { --body-size: 15.5pt; --qr-w: 2.6in; --qr-h: 3.75in; --cta-1: 40pt; --cta-2: 20pt; }
+.card--full .title { font-size: 16pt; min-height: .5in; }
+.card--full .logo { width: 1.05in; }
+
+.card--table { grid-template-areas: "title" "table" "body"; --body-size: 15pt; }
+.card--table .title { font-weight: 500; }
+.card--long-table { --qr-w: 2in; --qr-h: 2.9in; --cta-1: 30pt; --cta-2: 15pt; }
+.card .log { grid-area: table; width: 100%; border-collapse: collapse; font-size: 12pt; table-layout: fixed; margin-bottom: .12in; }
+.card .log th, .card .log td { border: .03in solid #FDD9A0; padding: .06in .1in; text-align: left; vertical-align: middle; }
+.card .log th { background: #FDEBCF; font-weight: 700; height: .7in; }
+.card .log th small { display: block; font-weight: 400; font-style: italic; font-size: 10.5pt; }
+.card .log td { height: var(--row-h, .55in); }
+.card .log col.c1 { width: 23%; } .card .log col.c2 { width: 27%; }
+
+.card--safety { background: var(--c); color: #fff; border-color: var(--c); --body-size: 19pt; }
+.card--safety.card--full { --body-size: 27pt; }
+.card--safety::after { display: none; }
+.card--safety .title { font-size: 12pt; color: #fff; }
+.card--safety .body { font-weight: 800; line-height: 1.2; }
+.card--safety .body li { margin-bottom: 1em; }
+.card--safety .qr-box { border: none; padding: .12in .12in .04in; }
+.card--safety .cta { color: #fff; }
+.card--safety .cta-1 { font-weight: 400; font-size: calc(var(--cta-2) * 1.25); }
+.card--safety .cta-1::before, .card--safety .cta-1::after { content: none; }
+.card--safety .cta-2 { font-weight: 400; font-size: calc(var(--cta-2) * .68); }
+
+.card--feedback .body .lead { font: 800 28pt/1.15 var(--card-heading); margin-bottom: .3em; list-style: none; margin-left: -2.3em; }
+
+@page { size: letter; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .site-header, .editor, .site-footer, .skip-link, .preview > h2, .preview > .hint, dialog { display: none !important; }
+  .layout { display: block; padding: 0; max-width: none; }
+  .preview { border: 0; padding: 0; background: none; }
+  .pages { display: block; }
+  .page-wrap { box-shadow: none; zoom: 1 !important; break-after: page; }
+  .page-wrap:last-child { break-after: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .icon-btn { transition: background-color .15s; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#preview">Skip to card preview</a>
+
+<header class="site-header">
+  <div class="inner">
+    <img src="logo.webp" alt="Make Nashville" width="76" height="40">
+    <h1>Signage Card Maker</h1>
+    <nav class="site-nav" aria-label="Tools"><a href="./" aria-current="page">Signage cards</a><a href="voice/">Voice guide</a></nav>
+    <div class="toolbar">
+      <button type="button" class="btn" id="import-btn">Paste cards</button>
+      <button type="button" class="btn" id="export-btn">Export</button>
+      <button type="button" class="btn btn--primary" id="print-btn">Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout" id="main">
+  <section class="panel editor" aria-labelledby="editor-heading">
+    <h2 id="editor-heading">Cards</h2>
+    <p class="intro">Add a card, fill in the text, then print. In the print dialog, choose Letter paper, no margins, and turn on background graphics. Your cards are saved in this browser.</p>
+    <div class="ai-help">
+      <p><strong>Want an AI to write them?</strong> Works with ChatGPT, Gemini, Claude, or any chat AI.</p>
+      <ol>
+        <li><button type="button" class="btn btn--small" id="copy-card-prompt">Copy the card prompt</button> and paste it into the AI.</li>
+        <li>Tell it which machine, and paste the manual or your notes if you have them.</li>
+        <li>Copy its answer, click <strong>Paste cards</strong>, and paste. The whole reply is fine.</li>
+      </ol>
+      <p class="status" id="ai-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <ul class="card-list" id="card-list" aria-label="Cards in this set"></ul>
+    <div class="toolbar">
+      <button type="button" class="btn btn--small" id="add-btn">Add card</button>
+      <button type="button" class="btn btn--small" id="dup-btn">Duplicate</button>
+      <button type="button" class="btn btn--small" id="del-btn">Delete</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <form id="card-form" autocomplete="off">
+      <fieldset>
+        <legend>Card</legend>
+        <div class="row">
+          <div class="field">
+            <label for="f-type">Type</label>
+            <select id="f-type" name="type"></select>
+          </div>
+          <div class="field">
+            <label for="f-size">Size</label>
+            <select id="f-size" name="size">
+              <option value="half">Half (8.5 × 5.5 in)</option>
+              <option value="full">Full (8.5 × 11 in)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-subject">Machine or area</label>
+          <input type="text" id="f-subject" name="subject" placeholder="Electronics Lab">
+          <span class="hint" id="f-title-hint"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Text</legend>
+        <div class="field">
+          <label for="f-notice">Notice (bold, with red dot)</label>
+          <input type="text" id="f-notice" name="notice" aria-describedby="f-notice-hint">
+          <span class="hint" id="f-notice-hint">Shown under the title. Leave blank to hide.</span>
+        </div>
+        <div class="field">
+          <label for="f-lines">Points, one per line</label>
+          <textarea id="f-lines" name="lines" aria-describedby="f-lines-hint"></textarea>
+          <span class="hint" id="f-lines-hint">Lines get a bullet, unless they start with an emoji. Wrap words in **double asterisks** for bold. Text shrinks to fit.</span>
+        </div>
+        <div class="field">
+          <label for="f-footer">Footer note (italic)</label>
+          <textarea id="f-footer" name="footer" rows="3" style="min-height:4.5rem" aria-describedby="f-footer-hint" placeholder="Questions? Ask in #woodshop."></textarea>
+          <span class="hint" id="f-footer-hint">Each line becomes its own paragraph.</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>QR code</legend>
+        <div class="field">
+          <label for="f-qr">Link</label>
+          <input type="url" id="f-qr" name="qrUrl" placeholder="https://go.makenashville.org/electronics-lab" aria-describedby="f-qr-hint">
+          <span class="hint" id="f-qr-hint">Leave blank for a card with no QR code.</span>
+        </div>
+        <details class="shortlink" id="shortlink">
+          <summary>Make a go.makenashville.org link</summary>
+          <div class="field">
+            <label for="f-longurl">Where it should go</label>
+            <input type="url" id="f-longurl" name="longUrl" placeholder="https://wiki.makenashville.org/s/shops/..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-slug">Short name</label>
+            <div class="prefixed">
+              <span aria-hidden="true">go.makenashville.org/</span>
+              <input type="text" id="f-slug" name="slug" autocomplete="off" spellcheck="false" aria-describedby="f-slug-hint">
+            </div>
+            <span class="hint" id="f-slug-hint">Lowercase letters, numbers and hyphens.</span>
+          </div>
+          <div class="field">
+            <label for="f-shlink-key">Shlink API key</label>
+            <input type="password" id="f-shlink-key" autocomplete="off" spellcheck="false" aria-describedby="f-shlink-key-hint">
+            <span class="hint" id="f-shlink-key-hint">Saved only in this browser. Never included in exports or share links. Ask whoever manages go.makenashville.org for one.</span>
+          </div>
+          <button type="button" class="btn btn--small" id="shortlink-btn">Create short link</button>
+          <p class="status" id="shortlink-status" role="status" aria-live="polite"></p>
+        </details>
+        <div class="row">
+          <div class="field">
+            <label for="f-cta1">Big word</label>
+            <input type="text" id="f-cta1" name="cta1">
+          </div>
+          <div class="field">
+            <label for="f-cta2">Under it</label>
+            <input type="text" id="f-cta2" name="cta2">
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="panel preview" id="preview" tabindex="-1" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">Preview</h2>
+    <p class="hint">Half cards print two per page, in list order.</p>
+    <div class="pages" id="pages"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    Made for <a href="https://makenashville.org">Make Nashville</a> shop captains. Card copy help: the <code>makerspace-signage-cards</code> skill, or the card prompt for any AI.
+  </div>
+</footer>
+
+<dialog id="io-dialog" aria-labelledby="io-heading">
+  <h2 id="io-heading">Import cards</h2>
+  <p class="hint" id="io-hint"></p>
+  <label for="io-text" class="hint">Card data</label>
+  <textarea id="io-text" spellcheck="false"></textarea>
+  <p class="status" id="io-status" role="status" aria-live="polite"></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" id="io-cancel">Close</button>
+    <button type="button" class="btn" id="io-add">Add to my cards</button>
+    <button type="button" class="btn btn--primary" id="io-ok">Replace my cards</button>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(() => {
+  const ORIENTATION_NOTICE = "Do not use until you have completed an orientation and tool access quiz.";
+  const TYPES = {
+    "orientation":           { label: "Orientation",           prefix: "Orientation",           color: "#0099CC", cta: ["Scan", "For details"], notice: ORIENTATION_NOTICE },
+    "after-every-use":       { label: "After every use",       prefix: "After every use",       color: "#0099CC", cta: ["Scan", "For more"] },
+    "weekly-maintenance":    { label: "Weekly maintenance",    prefix: "Weekly maintenance",    color: "#E8891E", cta: ["Scan", "For details"], table: ["Week of", "Notes"], rows: Array(8).fill("") },
+    "monthly-maintenance":   { label: "Monthly maintenance",   prefix: "Monthly maintenance",   color: "#E8891E", cta: ["Scan", "For details"], table: ["Month", "Issues"], rows: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+    "quarterly-maintenance": { label: "Quarterly maintenance", prefix: "Quarterly maintenance", color: "#E8891E", cta: ["Scan", "For details"], table: ["Quarter", "Issues"], rows: ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec"] },
+    "safety":                { label: "Safety",                prefix: "Safety",                color: "#CC2222", cta: ["Document", "Incidents & near misses"] },
+    "store":                 { label: "Store",                 prefix: "Store",                 color: "#2D9B3A", cta: ["Scan", "To pay"] },
+    "feedback":              { label: "Feedback",              prefix: "Feedback",              color: "#9B40B0", cta: ["Scan", "To submit"] },
+    "skill-up":              { label: "Skill up",              prefix: "Skill up",              color: "#2B6CC4", cta: ["Scan", "For details"], notice: ORIENTATION_NOTICE }
+  };
+  const STORAGE_KEY = "mn-signage-cards-v1";
+  const $ = (id) => document.getElementById(id);
+
+  const newCard = (type = "orientation") => ({
+    type, size: TYPES[type].table ? "full" : "half", subject: "", notice: TYPES[type].notice || "", lines: [], footer: "",
+    qrUrl: "", longUrl: "", slug: "", cta1: TYPES[type].cta[0], cta2: TYPES[type].cta[1]
+  });
+
+  const normalize = (c) => {
+    const type = TYPES[c.type] ? c.type : "orientation";
+    const base = newCard(type);
+    return {
+      type,
+      size: c.size === "full" || c.size === "half" ? c.size : base.size,
+      subject: String(c.subject ?? ""),
+      notice: String(c.notice ?? "").replace(/^\s*🔴\s*/u, ""),
+      lines: Array.isArray(c.lines) ? c.lines.map(String) : String(c.lines ?? "").split("\n"),
+      footer: Array.isArray(c.footer) ? c.footer.join("\n") : String(c.footer ?? ""),
+      qrUrl: String(c.qrUrl ?? ""),
+      longUrl: String(c.longUrl ?? ""),
+      slug: String(c.slug ?? ""),
+      cta1: String(c.cta1 ?? base.cta1),
+      cta2: String(c.cta2 ?? base.cta2)
+    };
+  };
+
+  let state = { cards: [], selected: 0 };
+
+  const save = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cards)); } catch {}
+  };
+
+  const decodeHash = () => {
+    const m = location.hash.match(/^#data=(.+)$/);
+    if (!m) return null;
+    try {
+      const b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch { return null; }
+  };
+
+  const parseData = (data) => {
+    const list = Array.isArray(data) ? data : data && Array.isArray(data.cards) ? data.cards : null;
+    if (!list || !list.length) throw new Error("No cards found. Expected {\"cards\": [...]}.");
+    return list.map(normalize);
+  };
+
+  const load = () => {
+    const fromHash = decodeHash();
+    if (fromHash) {
+      try {
+        state.cards = parseData(fromHash);
+        history.replaceState(null, "", location.pathname + location.search);
+        save();
+        return `Loaded ${state.cards.length} card${state.cards.length === 1 ? "" : "s"} from the link.`;
+      } catch {}
+    }
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (stored && stored.length) { state.cards = stored.map(normalize); return ""; }
+    } catch {}
+    state.cards = [normalize({
+      type: "orientation", size: "full", subject: "Drum Sander", notice: ORIENTATION_NOTICE,
+      lines: ["Safety glasses and hearing protection on; dust collector running.", "Inspect the drum. Abrasive must be firmly mounted.", "**NO PINE.** Pitch gums the abrasive and chars stripes. No paint or finish stripping.", "Let the conveyor pull stock through. Don't push."],
+      footer: "Need help with depth or material?\nFind a Woodshop Guild member or Captain, or post in #woodshop.", qrUrl: "https://go.makenashville.org/drumsander"
+    })];
+    return "";
+  };
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  const EMOJI_START = /^\p{Extended_Pictographic}/u;
+  const appendRich = (parent, text) => {
+    text.split(/\*\*(.+?)\*\*/).forEach((part, i) => {
+      if (!part) return;
+      parent.append(i % 2 ? el("strong", null, part) : document.createTextNode(part));
+    });
+  };
+
+  const titleFor = (c) => {
+    const prefix = TYPES[c.type].prefix;
+    return c.subject.trim() ? `${prefix}: ${c.subject.trim()}` : prefix;
+  };
+
+  const qrSvg = (url) => {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    const wrap = el("div");
+    wrap.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    const svg = wrap.firstElementChild;
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `QR code linking to ${url}`);
+    return svg;
+  };
+
+  const renderCard = (c) => {
+    const t = TYPES[c.type];
+    const card = el("article", `card card--${c.size}`);
+    card.style.setProperty("--c", t.color);
+    if (t.table) card.classList.add("card--table");
+    if (t.table && t.rows.length > 8) card.classList.add("card--long-table");
+    if (c.type === "safety") card.classList.add("card--safety");
+    if (c.type === "feedback") card.classList.add("card--feedback");
+    const url = c.qrUrl.trim();
+
+    card.append(el("h3", "title", titleFor(c)));
+    const logo = el("img", "logo");
+    logo.src = c.type === "safety" ? "logo-white.webp" : "logo.webp";
+    logo.alt = "Make Nashville";
+    card.append(logo);
+
+    if (t.table) {
+      const table = el("table", "log");
+      const cg = el("colgroup");
+      cg.append(el("col", "c1"), el("col", "c2"), el("col"));
+      const head = el("tr");
+      const th2 = el("th", null, "Completed By");
+      th2.append(el("small", null, "(slack handle)"));
+      head.append(el("th", null, t.table[0]), th2, el("th", null, t.table[1]));
+      const thead = el("thead"); thead.append(head);
+      const tbody = el("tbody");
+      t.rows.forEach((r) => { const tr = el("tr"); tr.append(el("td", null, r), el("td"), el("td")); tbody.append(tr); });
+      table.style.setProperty("--row-h", t.rows.length > 8 ? ".34in" : t.rows.length > 4 ? ".5in" : ".75in");
+      table.append(cg, thead, tbody);
+      card.append(table);
+    }
+
+    if (c.notice.trim()) card.append(el("p", "notice", c.notice.trim()));
+
+    const body = el("div", "body");
+    if (url) {
+      const qr = el("div", "qr");
+      const box = el("div", "qr-box");
+      try { box.append(qrSvg(url)); } catch { box.append(el("p", "qr-url", "Link too long for a QR code")); }
+      box.append(el("div", "qr-url", url.replace(/^https?:\/\//, "")));
+      const cta = el("div", "cta");
+      cta.append(el("div", "cta-1", c.cta1.toUpperCase()), el("div", "cta-2", c.cta2));
+      qr.append(box, cta);
+      body.append(el("div", "qr-spacer"), qr);
+    }
+    const items = c.lines.map((l) => l.trim().replace(/^[-*•]\s+/, "")).filter(Boolean);
+    if (items.length) {
+      const ul = el("ul");
+      items.forEach((l, i) => {
+        const li = el("li", c.type === "feedback" && i === 0 ? "lead" : EMOJI_START.test(l) ? "emoji" : null);
+        appendRich(li, l);
+        ul.append(li);
+      });
+      body.append(ul);
+    }
+    c.footer.split("\n").map((f) => f.trim()).filter(Boolean).forEach((f) => body.append(el("p", "footer-note", f)));
+    card.append(body);
+    return card;
+  };
+
+  const fitText = (card) => {
+    const body = card.querySelector(".body");
+    let size = parseFloat(getComputedStyle(card).getPropertyValue("--body-size"));
+    const overflows = () => {
+      const last = body.lastElementChild;
+      return last && !last.classList.contains("qr") && last.getBoundingClientRect().bottom > body.getBoundingClientRect().bottom + 0.5;
+    };
+    while (overflows() && size > 8) {
+      size -= 0.5;
+      card.style.setProperty("--body-size", size + "pt");
+    }
+  };
+
+  const paginate = () => {
+    const pages = [];
+    let pending = null;
+    state.cards.forEach((c, i) => {
+      if (c.size === "half") {
+        if (pending) { pending.push(i); pages.push(pending); pending = null; }
+        else pending = [i];
+      } else pages.push([i]);
+    });
+    if (pending) pages.push(pending);
+    return pages;
+  };
+
+  const scalePreview = () => {
+    const pagesEl = $("pages");
+    const avail = pagesEl.clientWidth;
+    const zoom = Math.min(1, avail / (8.5 * 96));
+    pagesEl.querySelectorAll(".page-wrap").forEach((w) => { w.style.zoom = zoom; });
+  };
+
+  const renderPreview = () => {
+    const pagesEl = $("pages");
+    pagesEl.replaceChildren();
+    paginate().forEach((idxs, p) => {
+      const wrap = el("div", "page-wrap");
+      const page = el("div", "page");
+      page.setAttribute("aria-label", `Page ${p + 1}`);
+      page.setAttribute("role", "group");
+      idxs.forEach((i) => page.append(renderCard(state.cards[i])));
+      if (idxs.length === 1 && state.cards[idxs[0]].size === "half") page.append(el("div", "card-spacer"));
+      page.querySelectorAll(".card-spacer").forEach((s) => { s.style.flex = "1 1 0"; s.style.margin = ".12in .14in"; });
+      wrap.append(page);
+      pagesEl.append(wrap);
+    });
+    scalePreview();
+    document.fonts.ready.then(() => pagesEl.querySelectorAll(".card").forEach(fitText));
+  };
+
+  const renderList = () => {
+    const list = $("card-list");
+    list.replaceChildren();
+    state.cards.forEach((c, i) => {
+      const li = el("li");
+      const btn = el("button", "select");
+      btn.type = "button";
+      btn.setAttribute("aria-current", i === state.selected ? "true" : "false");
+      const sw = el("span", "swatch"); sw.style.background = TYPES[c.type].color; sw.setAttribute("aria-hidden", "true");
+      btn.append(sw, el("span", null, `${i + 1}. ${titleFor(c)} (${c.size})`));
+      btn.addEventListener("click", () => { state.selected = i; renderList(); fillForm(); });
+      const up = el("button", "icon-btn", "↑"); up.type = "button"; up.disabled = i === 0;
+      up.setAttribute("aria-label", `Move card ${i + 1} up`);
+      up.addEventListener("click", () => move(i, -1));
+      const down = el("button", "icon-btn", "↓"); down.type = "button"; down.disabled = i === state.cards.length - 1;
+      down.setAttribute("aria-label", `Move card ${i + 1} down`);
+      down.addEventListener("click", () => move(i, 1));
+      li.append(btn, up, down);
+      list.append(li);
+    });
+    $("del-btn").disabled = state.cards.length <= 1;
+  };
+
+  const move = (i, d) => {
+    const j = i + d;
+    [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
+    if (state.selected === i) state.selected = j; else if (state.selected === j) state.selected = i;
+    commit(true);
+    $("card-list").children[j].querySelectorAll(".icon-btn")[d < 0 ? 0 : 1]?.focus();
+  };
+
+  const fillForm = () => {
+    const c = state.cards[state.selected];
+    $("f-type").value = c.type;
+    $("f-size").value = c.size;
+    $("f-subject").value = c.subject;
+    $("f-lines").value = c.lines.join("\n");
+    $("f-footer").value = c.footer;
+    $("f-notice").value = c.notice;
+    $("f-qr").value = c.qrUrl;
+    $("f-cta1").value = c.cta1;
+    $("f-cta2").value = c.cta2;
+    $("f-longurl").value = c.longUrl;
+    $("f-slug").value = c.slug;
+    $("f-slug").placeholder = suggestSlug(c);
+    $("shortlink-status").textContent = "";
+    $("f-title-hint").textContent = `Title: ${titleFor(c).toUpperCase()}`;
+  };
+
+  const SHLINK = "https://go.makenashville.org";
+  const KEY_STORAGE = "mn-shlink-key";
+  const SLUG_SUFFIX = { "safety": "-safety", "after-every-use": "-cleanup", "weekly-maintenance": "-maintenance", "monthly-maintenance": "-maintenance", "quarterly-maintenance": "-maintenance" };
+  const suggestSlug = (c) => {
+    const base = c.subject.split(/\s[–—-]\s/)[0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return base ? base + (SLUG_SUFFIX[c.type] || "") : "";
+  };
+  try { $("f-shlink-key").value = localStorage.getItem(KEY_STORAGE) || ""; } catch {}
+  $("f-shlink-key").addEventListener("input", (e) => {
+    try { localStorage.setItem(KEY_STORAGE, e.target.value.trim()); } catch {}
+  });
+
+  const shortlinkStatus = (msg) => { $("shortlink-status").textContent = msg; };
+  $("shortlink-btn").addEventListener("click", async () => {
+    const c = state.cards[state.selected];
+    const key = $("f-shlink-key").value.trim();
+    const slug = (c.slug.trim() || suggestSlug(c)).toLowerCase();
+    let longUrl;
+    try { longUrl = new URL(c.longUrl.trim()); } catch {}
+    if (!longUrl || !/^https?:$/.test(longUrl.protocol)) return shortlinkStatus("Enter the full web address it should go to, starting with https://.");
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) return shortlinkStatus("Short name can only use lowercase letters, numbers and hyphens.");
+    if (!key) { $("f-shlink-key").focus(); return shortlinkStatus("Add a Shlink API key first."); }
+
+    const headers = { "X-Api-Key": key, "Accept": "application/json" };
+    const useLink = (shortUrl) => {
+      c.qrUrl = shortUrl;
+      c.slug = slug;
+      fillForm();
+      commit(false);
+      shortlinkStatus(`Done. ${shortUrl.replace(/^https?:\/\//, "")} is on the card.`);
+    };
+    const btn = $("shortlink-btn");
+    btn.disabled = true;
+    shortlinkStatus(`Checking go.makenashville.org/${slug}…`);
+    try {
+      const existing = await fetch(`${SHLINK}/rest/v3/short-urls/${encodeURIComponent(slug)}`, { headers });
+      if (existing.status === 401 || existing.status === 403) throw new Error("Shlink didn't accept that API key.");
+      if (existing.ok) {
+        const d = await existing.json();
+        if (d.longUrl === longUrl.href || d.longUrl === c.longUrl.trim()) return useLink(d.shortUrl);
+        return shortlinkStatus(`go.makenashville.org/${slug} already goes to ${d.longUrl}. Pick another short name, or change it in Shlink.`);
+      }
+      if (existing.status !== 404) throw new Error(`Shlink returned an error (${existing.status}).`);
+      const created = await fetch(`${SHLINK}/rest/v3/short-urls`, {
+        method: "POST",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ longUrl: longUrl.href, customSlug: slug, title: titleFor(c), crawlable: true, forwardQuery: false })
+      });
+      const d = await created.json().catch(() => ({}));
+      if (!created.ok) throw new Error(d.detail || `Shlink returned an error (${created.status}).`);
+      useLink(d.shortUrl);
+    } catch (err) {
+      shortlinkStatus(err instanceof TypeError ? "Couldn't reach go.makenashville.org. Check your connection." : err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  let previewTimer;
+  const commit = (listToo) => {
+    save();
+    if (listToo) renderList();
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(renderPreview, 120);
+  };
+
+  const announce = (msg) => { $("status").textContent = msg; };
+
+  Object.entries(TYPES).forEach(([k, v]) => $("f-type").append(new Option(v.label, k)));
+
+  $("card-form").addEventListener("input", (e) => {
+    const c = state.cards[state.selected];
+    const { name, value } = e.target;
+    if (!(name in c)) return;
+    if (name === "type") {
+      const oldCta = TYPES[c.type].cta;
+      if (c.notice === (TYPES[c.type].notice || "")) c.notice = TYPES[value].notice || "";
+      if (c.cta1 === oldCta[0]) c.cta1 = TYPES[value].cta[0];
+      if (c.cta2 === oldCta[1]) c.cta2 = TYPES[value].cta[1];
+      c.type = value;
+      if (TYPES[value].table) c.size = "full";
+      fillForm();
+    } else if (name === "lines") c.lines = value.split("\n");
+    else c[name] = value;
+    $("f-title-hint").textContent = `Title: ${titleFor(c).toUpperCase()}`;
+    if (name === "subject" || name === "type") $("f-slug").placeholder = suggestSlug(c);
+    commit(["type", "size", "subject"].includes(name));
+  });
+  $("card-form").addEventListener("submit", (e) => e.preventDefault());
+
+  $("add-btn").addEventListener("click", () => {
+    state.cards.push(newCard());
+    state.selected = state.cards.length - 1;
+    commit(true); fillForm();
+    $("f-subject").focus();
+    announce(`Added card ${state.cards.length}.`);
+  });
+  $("dup-btn").addEventListener("click", () => {
+    state.cards.splice(state.selected + 1, 0, structuredClone(state.cards[state.selected]));
+    state.selected += 1;
+    commit(true); fillForm();
+    announce(`Duplicated as card ${state.selected + 1}.`);
+  });
+  $("del-btn").addEventListener("click", () => {
+    if (state.cards.length <= 1) return;
+    const name = titleFor(state.cards[state.selected]);
+    if (!confirm(`Delete "${name}"?`)) return;
+    state.cards.splice(state.selected, 1);
+    state.selected = Math.min(state.selected, state.cards.length - 1);
+    commit(true); fillForm();
+    announce(`Deleted ${name}.`);
+  });
+
+  $("print-btn").addEventListener("click", () => {
+    document.fonts.ready.then(() => window.print());
+  });
+
+  const dialog = $("io-dialog");
+  let ioMode = "import";
+  const openIO = (mode) => {
+    ioMode = mode;
+    $("io-status").textContent = "";
+    $("io-heading").textContent = mode === "import" ? "Paste cards" : "Export cards";
+    $("io-hint").textContent = mode === "import"
+      ? "Paste an AI's answer (the whole reply is fine), the skill's card data, or cards you exported earlier."
+      : "Copy this to save your cards or share them. Paste it back later to pick up where you left off.";
+    $("io-ok").textContent = mode === "import" ? "Replace my cards" : "Copy";
+    $("io-add").hidden = mode !== "import";
+    $("io-text").readOnly = mode === "export";
+    $("io-text").value = mode === "export" ? JSON.stringify({ cards: state.cards }, null, 2) : "";
+    dialog.showModal();
+    $("io-text").focus();
+    if (mode === "export") $("io-text").select();
+  };
+  $("import-btn").addEventListener("click", () => openIO("import"));
+  $("export-btn").addEventListener("click", () => openIO("export"));
+  $("io-cancel").addEventListener("click", () => dialog.close());
+  $("io-ok").addEventListener("click", async () => {
+    if (ioMode === "export") {
+      try { await navigator.clipboard.writeText($("io-text").value); $("io-status").textContent = "Copied."; }
+      catch { $("io-text").select(); $("io-status").textContent = "Press Cmd+C or Ctrl+C to copy."; }
+      return;
+    }
+    importCards(false);
+  });
+  $("io-add").addEventListener("click", () => importCards(true));
+
+  const extractData = (text) => {
+    const t = text.trim();
+    const fenced = t.match(/```(?:json)?\s*([\s\S]*?)```/);
+    const candidates = [t, fenced && fenced[1]];
+    const start = t.search(/[{[]/);
+    if (start >= 0) candidates.push(t.slice(start, Math.max(t.lastIndexOf("}"), t.lastIndexOf("]")) + 1));
+    for (const c of candidates) {
+      if (!c) continue;
+      try { return JSON.parse(c); } catch {}
+    }
+    throw new Error("Couldn't find card data in that. Make sure you copied the AI's whole answer, including the part in the code block.");
+  };
+
+  const importCards = (append) => {
+    try {
+      const incoming = parseData(extractData($("io-text").value));
+      if (append) {
+        state.selected = state.cards.length;
+        state.cards.push(...incoming);
+      } else {
+        state.cards = incoming;
+        state.selected = 0;
+      }
+      commit(true); fillForm();
+      dialog.close();
+      announce(`${append ? "Added" : "Loaded"} ${incoming.length} card${incoming.length === 1 ? "" : "s"}.`);
+    } catch (err) {
+      $("io-status").textContent = err.message;
+    }
+  };
+
+  $("copy-card-prompt").addEventListener("click", async () => {
+    const say = (m) => { $("ai-status").textContent = m; };
+    try {
+      const r = await fetch("card-prompt.txt");
+      if (!r.ok) throw new Error();
+      await navigator.clipboard.writeText(await r.text());
+      say("Copied. Paste it into your AI and tell it which machine.");
+    } catch {
+      say("Couldn't copy it automatically. Open card-prompt.txt from this site and copy it yourself.");
+    }
+  });
+
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(scalePreview, 100); });
+  window.addEventListener("beforeprint", () => document.querySelectorAll(".page-wrap").forEach((w) => { w.style.zoom = 1; }));
+  window.addEventListener("afterprint", scalePreview);
+
+  announce(load());
+  renderList();
+  fillForm();
+  renderPreview();
+})();
+</script>
+</body>
+</html>

@@ -135,23 +135,17 @@ curl -s "https://go.makenashville.org/rest/v3/short-urls/[slug]" \
 
 Once the short URLs are created, update the QR URL references in the card copy with the confirmed `go.makenashville.org/[slug]` URLs.
 
-### Step 6: Enter the Cards in Canva
+### Step 6: Generate the Printable Cards
 
-Ask the user whether to start from the master template or update an existing shop design:
+The Signage Card Maker at https://makenashville.github.io/ai-skills/ lays out the cards in the Make Nashville template, generates the QR codes, and prints to Letter paper or PDF. Hand the approved copy off as card data in the format described in `references/card-data-format.md` (read it before writing the JSON; it covers every field, the bullet and bold rules, and the orientation notice). That same file is the prompt members paste into other AI tools, so keep it the single source for the format.
 
-- **Fresh copy of the master template.** Open https://www.canva.com/design/DAHCMy3CSPY/jPI6oKk2Vh9HhG39puJw-g/edit, choose **File → Make a copy**, and rename the copy after the shop or equipment (e.g., "Electronics Lab Signage", "Bambu Lab P1S Signage").
-- **Update the existing shop design.** Open the shop's existing Canva file and edit the cards in place.
+Give the user a one-click link: base64url-encode the UTF-8 JSON (no padding) and append it as `#data=`:
 
-If unsure, ask which option fits this batch. New shop or equipment area: fresh copy. Refreshing or adding to an established shop: update existing.
+```bash
+python3 -c 'import base64,json,sys; print("https://makenashville.github.io/ai-skills/#data=" + base64.urlsafe_b64encode(json.dumps(json.load(sys.stdin), ensure_ascii=False).encode()).decode().rstrip("="))' < cards.json
+```
 
-Then have the user enter the approved card copy directly into Canva:
-
-1. For each card, pick the page in the template that matches the card type (orientation, after-every-use, weekly/monthly/quarterly maintenance, safety, store, feedback, skill up) and the size you need (full 8.5 × 11 or half 8.5 × 5.5). Duplicate that page if you need more than one of the same type.
-2. Type or paste each line from the approved copy into the corresponding text element. Keep the emoji prefix at the start of the line; do not add a hyphen or bullet character.
-3. Paste the `go.makenashville.org/[slug]` URL under the QR code and regenerate the QR if the template uses a live QR element.
-4. Fill the italic footer note exactly as drafted.
-
-Once all cards are entered, ask the user to spot-check ordering and tone in the live design before exporting for print.
+Also show the JSON so the user can paste it with the page's **Paste cards** button if the link is too long for their chat or email. On the page they can tweak wording, reorder cards, then **Print / Save PDF** (Letter, no margins, background graphics on). Ask the user to spot-check ordering and tone in the preview before printing.
 
 ## Key Principles
 

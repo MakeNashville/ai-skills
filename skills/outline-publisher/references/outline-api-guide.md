@@ -21,14 +21,13 @@ Request a pre-signed upload URL for an image or file.
 
 **Step 1: Get the upload URL**
 
-Use `WebFetch` to POST to `https://wiki.makenashville.org/api/attachments.create`:
+Use `curl` via Bash (WebFetch can't send POST requests). Get `size` in bytes with `stat -f%z` on macOS or `stat -c%s` on Linux:
 
-```json
-{
-  "name": "photo.jpg",
-  "contentType": "image/jpeg",
-  "size": 102400
-}
+```bash
+curl -s -X POST "https://wiki.makenashville.org/api/attachments.create" \
+  -H "Authorization: Bearer $OUTLINE_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "photo.jpg", "contentType": "image/jpeg", "size": 102400}'
 ```
 
 **Response:**
