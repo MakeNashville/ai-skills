@@ -189,7 +189,9 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 
 .card--safety { background: var(--c); color: #fff; border-color: var(--c); --body-size: 19pt; }
 .card--safety.card--full { --body-size: 27pt; }
-.card .body .people { display: grid; grid-template-columns: repeat(auto-fill, 9em); gap: .6em .2in; margin: 0 0 .9em; padding: 0; list-style: none; overflow: hidden; }
+.card--team { --qr-w: 1.5in; --qr-h: 2.2in; --cta-1: 22pt; --cta-2: 11pt; }
+.card--team.card--full { --qr-w: 1.9in; --qr-h: 2.8in; --cta-1: 28pt; --cta-2: 14pt; }
+.card .body .people { display: grid; grid-template-columns: repeat(auto-fill, 9em); gap: .5em .15in; margin: 0 0 .5em; padding: 0; list-style: none; overflow: hidden; }
 .card .person { margin: 0; padding: 0; text-align: center; line-height: 1.2; }
 .card .person-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: .05in solid var(--c); border-radius: .08in; background: #eef6fa; margin-bottom: .3em; }
 .card .person-name { display: block; font-weight: 700; font-size: .95em; overflow-wrap: anywhere; }
@@ -659,11 +661,11 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     const scale = b.width / parseFloat(getComputedStyle(body).width);
     grid.style.display = "none";
     const rest = [...body.children].filter((e) => !e.matches(".qr, .qr-spacer, .people"));
-    const restH = rest.length ? rest[rest.length - 1].getBoundingClientRect().bottom - rest[0].getBoundingClientRect().top + 0.06 * b.height : 0;
+    const restH = rest.length ? rest[rest.length - 1].getBoundingClientRect().bottom - rest[0].getBoundingClientRect().top + 0.03 * b.height : 0;
     grid.style.display = "";
     const rowGap = parseFloat(getComputedStyle(grid).rowGap) * scale;
     const colGap = parseFloat(getComputedStyle(grid).columnGap) * scale;
-    const width = b.width - (qr ? qr.getBoundingClientRect().width + 0.04 * b.width : 0);
+    const width = b.width - (qr ? qr.getBoundingClientRect().width + 0.035 * b.width : 0);
     const height = b.height - restH - parseFloat(getComputedStyle(grid).marginBottom) * scale;
     const setCols = (cols, size) => { grid.style.gridTemplateColumns = `repeat(${cols}, ${Math.max(size, 0.08 * b.width) / scale}px)`; };
     const textH = () => Math.max(...tiles.map((t) => t.getBoundingClientRect().height - t.firstElementChild.getBoundingClientRect().height));
