@@ -180,7 +180,6 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 .card--safety .cta-1::before, .card--safety .cta-1::after { content: none; }
 .card--safety .cta-2 { font-weight: 400; font-size: calc(var(--cta-2) * .68); }
 
-.card--feedback .body .lead { font: 800 28pt/1.15 var(--card-heading); margin-bottom: .3em; list-style: none; margin-left: -2.3em; }
 
 @page { size: letter; margin: 0; }
 @media print {
@@ -477,7 +476,6 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     if (t.table) card.classList.add("card--table");
     if (t.table && t.rows.length > 8) card.classList.add("card--long-table");
     if (c.type === "safety") card.classList.add("card--safety");
-    if (c.type === "feedback") card.classList.add("card--feedback");
     const url = c.qrUrl.trim();
 
     card.append(el("h3", "title", titleFor(c)));
@@ -518,8 +516,8 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     const items = c.lines.map((l) => l.trim().replace(/^[-*•]\s+/, "")).filter(Boolean);
     if (items.length) {
       const ul = el("ul");
-      items.forEach((l, i) => {
-        const li = el("li", c.type === "feedback" && i === 0 ? "lead" : EMOJI_START.test(l) ? "emoji" : null);
+      items.forEach((l) => {
+        const li = el("li", EMOJI_START.test(l) ? "emoji" : null);
         appendRich(li, l);
         ul.append(li);
       });
