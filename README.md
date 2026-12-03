@@ -15,6 +15,7 @@ Reusable Claude Code skills for Make Nashville members. Browse the skills below 
 Published to [makenashville.github.io/ai-skills](https://makenashville.github.io/ai-skills/) by `scripts/build-site.sh`. Run it locally and serve `_site/` to preview.
 
 - **Signage Card Maker** (`cards/`): turns card copy into print-ready signage in the Make Nashville template, with QR codes and go.makenashville.org short links. Cards can come from the `makerspace-signage-cards` skill, or from any AI using the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`).
+- **Card Library** (`library/`): finished card sets, one JSON file per machine at `library/<area>/<name>.json`, in the card data format plus optional `title` and `area`. The card maker's **Library** button browses them and opens GitHub to submit new ones as a pull request. The build checks every file and writes `library/index.json`.
 - **Voice Guide** (`voice/`): setup steps for using the `voice-of-make-nashville` skill in ChatGPT, Gemini, Claude, and other AI tools, plus a downloadable Claude skill.
 
 ## Installation
