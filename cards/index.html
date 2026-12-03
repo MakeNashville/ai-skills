@@ -189,6 +189,18 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 
 .card--safety { background: var(--c); color: #fff; border-color: var(--c); --body-size: 19pt; }
 .card--safety.card--full { --body-size: 27pt; }
+.card .body .people { display: grid; grid-template-columns: repeat(auto-fill, 7.2em); gap: .7em 1em; margin: 0 0 .9em; padding: 0; list-style: none; overflow: hidden; }
+.card .person { margin: 0; padding: 0; text-align: center; line-height: 1.2; }
+.card .person-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: .05in solid var(--c); border-radius: .08in; background: #eef6fa; margin-bottom: .3em; }
+.card .person-slack { display: block; font-weight: 700; font-size: .85em; overflow-wrap: anywhere; }
+.card .person-title { display: block; font-size: .75em; overflow-wrap: anywhere; }
+.people-editor { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .6rem; }
+.people-editor > li { display: grid; grid-template-columns: 4rem 1fr; gap: .4rem .6rem; border: 1px solid var(--border); border-radius: 4px; padding: .5rem; }
+.people-editor .thumb { width: 4rem; height: 4rem; object-fit: cover; border-radius: 4px; background: var(--bg-alt); grid-row: span 3; }
+.people-editor .person-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem; }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file-btn:focus-within { outline: 3px solid var(--link); outline-offset: 2px; }
 .card--safety::after { display: none; }
 .card--safety .title { font-size: 12pt; color: #fff; }
 .card--safety .body { font-weight: 800; line-height: 1.2; }
@@ -307,6 +319,12 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
           <label for="f-lines" id="f-lines-label">Points, one per line</label>
           <textarea id="f-lines" name="lines" aria-describedby="f-lines-hint"></textarea>
           <span class="hint" id="f-lines-hint">Lines get a bullet, unless they start with an emoji. Wrap words in **double asterisks** for bold. Text shrinks to fit.</span>
+        </div>
+        <div class="field" id="f-people-field" hidden>
+          <span class="field-label" id="people-label"><strong>People</strong></span>
+          <ul class="people-editor" id="people-editor" aria-labelledby="people-label"></ul>
+          <button type="button" class="btn btn--small" id="person-add" style="justify-self:start">Add person</button>
+          <span class="hint">Captain first. Photos are resized, saved in this browser, and left out when you submit to the Library.</span>
         </div>
         <div class="field" id="f-after-field" hidden>
           <label for="f-after">After every use, one per line</label>
@@ -433,13 +451,14 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     "safety":                { label: "Safety",                prefix: "Safety",                color: "#CC2222", colorName: "Red", use: "Rules that aren\u2019t optional. Solid red so it reads from across the shop.", cta: ["Document", "Incidents & near misses"] },
     "store":                 { label: "Store",                 prefix: "Store",                 color: "#2D9B3A", colorName: "Green", use: "Buying consumables and paying for materials.", cta: ["Scan", "To pay"] },
     "feedback":              { label: "Feedback",              prefix: "Feedback",              color: "#9B40B0", colorName: "Purple", use: "Report problems or share ideas.", cta: ["Scan", "To submit"] },
+    "team":                  { label: "Captain & guild",       prefix: "Meet the team",         color: "#0099CC", colorName: "Light blue", use: "Who runs this area and who to ask for help, with photos.", cta: ["Scan", "To join in"] },
     "skill-up":              { label: "Skill up",              prefix: "Skill up",              color: "#2B6CC4", colorName: "Dark blue", use: "Next-level techniques once you\u2019re oriented.", cta: ["Scan", "For details"], notice: ORIENTATION_NOTICE }
   };
   const STORAGE_KEY = "mn-signage-cards-v1";
   const $ = (id) => document.getElementById(id);
 
   const newCard = (type = "orientation") => ({
-    type, size: TYPES[type].table ? "full" : "half", subject: "", notice: TYPES[type].notice || "", lines: [], after: [], footer: "",
+    type, size: TYPES[type].table ? "full" : "half", subject: "", notice: TYPES[type].notice || "", lines: [], after: [], people: [], footer: "",
     qrUrl: "", longUrl: "", slug: "", cta1: TYPES[type].cta[0], cta2: TYPES[type].cta[1]
   });
 
@@ -453,6 +472,10 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
       notice: String(c.notice ?? "").replace(/^\s*🔴\s*/u, ""),
       lines: Array.isArray(c.lines) ? c.lines.map(String) : String(c.lines ?? "").split("\n"),
       after: Array.isArray(c.after) ? c.after.map(String) : String(c.after ?? "").split("\n"),
+      people: Array.isArray(c.people) ? c.people.filter((p) => p && typeof p === "object").map((p) => ({
+        slack: String(p.slack ?? ""), title: String(p.title ?? ""),
+        photo: /^data:image\/(jpeg|png|webp);base64,/.test(p.photo) ? p.photo : ""
+      })) : [],
       footer: Array.isArray(c.footer) ? c.footer.join("\n") : String(c.footer ?? ""),
       qrUrl: String(c.qrUrl ?? ""),
       longUrl: String(c.longUrl ?? ""),
@@ -465,7 +488,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
   let state = { cards: [], selected: 0 };
 
   const save = () => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cards)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cards)); return true; } catch { return false; }
   };
 
   const decodeHash = () => {
@@ -545,6 +568,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     if (t.table) card.classList.add("card--table");
     if (t.table && t.rows.length > 8) card.classList.add("card--long-table");
     if (c.type === "safety") card.classList.add("card--safety");
+    if (c.type === "team") card.classList.add("card--team");
     const url = c.qrUrl.trim();
 
     card.append(el("h3", "title", titleFor(c)));
@@ -581,6 +605,23 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
       cta.append(el("div", "cta-1", c.cta1.toUpperCase()), el("div", "cta-2", c.cta2));
       qr.append(box, cta);
       body.append(el("div", "qr-spacer"), qr);
+    }
+    const slackName = (n) => n.trim() && !n.trim().startsWith("@") ? `@${n.trim()}` : n.trim();
+    if (c.type === "team" && c.people.length) {
+      const grid = el("ul", "people");
+      c.people.forEach((person) => {
+        const li = el("li", "person");
+        if (person.photo) {
+          const img = el("img", "person-photo");
+          img.src = person.photo;
+          img.alt = slackName(person.slack) || person.title || "Team member";
+          li.append(img);
+        } else li.append(el("span", "person-photo"));
+        if (person.slack) li.append(el("span", "person-slack", slackName(person.slack)));
+        if (person.title) li.append(el("span", "person-title", person.title));
+        grid.append(li);
+      });
+      body.append(grid);
     }
     const appendList = (lines, heading) => {
       const items = lines.map((l) => l.trim().replace(/^[-*•]\s+/, "")).filter(Boolean);
@@ -697,6 +738,9 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     $("f-after").value = c.after.join("\n");
     const split = c.type === "before-after-every-use";
     $("f-after-field").hidden = !split;
+    $("f-people-field").hidden = c.type !== "team";
+    $("f-lines").placeholder = c.type === "team" ? "Optional. Like: Ask us about setup, sharpening, or joining the guild." : "";
+    if (c.type === "team") renderPeopleEditor();
     $("f-lines-label").textContent = split ? "Before every use, one per line" : "Points, one per line";
     $("f-footer").value = c.footer;
     $("f-notice").value = c.notice;
@@ -712,7 +756,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 
   const SHLINK = "https://go.makenashville.org";
   const KEY_STORAGE = "mn-shlink-key";
-  const SLUG_SUFFIX = { "safety": "-safety", "before-every-use": "-checklist", "after-every-use": "-cleanup", "before-after-every-use": "-checklist", "weekly-maintenance": "-maintenance", "monthly-maintenance": "-maintenance", "quarterly-maintenance": "-maintenance" };
+  const SLUG_SUFFIX = { "safety": "-safety", "before-every-use": "-checklist", "after-every-use": "-cleanup", "before-after-every-use": "-checklist", "team": "-team", "weekly-maintenance": "-maintenance", "monthly-maintenance": "-maintenance", "quarterly-maintenance": "-maintenance" };
   const suggestSlug = (c) => {
     const base = c.subject.split(/\s[–—-]\s/)[0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     return base ? base + (SLUG_SUFFIX[c.type] || "") : "";
@@ -989,20 +1033,112 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     if (!title || !slugify(title)) { say("Add a name for this set, like Jointer."); return $("lib-title").focus(); }
     const cards = state.cards.map((c) => {
       const base = newCard(c.type);
-      return Object.fromEntries(Object.entries(c).filter(([k, v]) =>
-        !(v === "" || (Array.isArray(v) && !v.some((l) => l.trim())) || ((k === "cta1" || k === "cta2") && v === base[k]))));
+      const out = { ...c, people: c.people.map(({ photo, ...p }) => p).filter((p) => p.slack.trim() || p.title.trim()) };
+      return Object.fromEntries(Object.entries(out).filter(([k, v]) =>
+        !(v === "" || (Array.isArray(v) && !v.some((l) => typeof l !== "string" || l.trim())) || ((k === "cta1" || k === "cta2") && v === base[k]))));
     });
     const json = JSON.stringify({ title, area, cards }, null, 2) + "\n";
     const filename = `library/${slugify(area)}/${slugify(title)}.json`;
     const url = `https://github.com/${REPO}/new/main?filename=${encodeURIComponent(filename)}`;
     if (url.length + encodeURIComponent(json).length < 7500) {
       window.open(`${url}&value=${encodeURIComponent(json)}`, "_blank", "noopener");
-      say("Opened GitHub in a new tab. Click Propose changes to send it in.");
+      say(`Opened GitHub in a new tab. Click Propose changes to send it in.${state.cards.some((c) => c.people.some((p) => p.photo)) ? " Photos aren't included." : ""}`);
       return;
     }
     try { await navigator.clipboard.writeText(json); } catch { say("That set is too big to send in one link. Use Export to copy it, then paste it into the GitHub tab."); window.open(url, "_blank", "noopener"); return; }
     window.open(url, "_blank", "noopener");
     say("That set is too big to fill in for you, so your cards are on your clipboard. Paste them into the GitHub tab, then click Propose changes.");
+  });
+
+  const shrinkPhoto = (file) => new Promise((resolve, reject) => {
+    const img = new Image();
+    const src = URL.createObjectURL(file);
+    img.onload = () => {
+      const side = Math.min(img.naturalWidth, img.naturalHeight);
+      const size = Math.min(600, side);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      canvas.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      URL.revokeObjectURL(src);
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(src); reject(new Error()); };
+    img.src = src;
+  });
+  const renderPeopleEditor = () => {
+    const c = state.cards[state.selected];
+    const list = $("people-editor");
+    list.replaceChildren();
+    c.people.forEach((person, i) => {
+      const n = i + 1;
+      const li = el("li");
+      const thumb = el("img", "thumb");
+      thumb.alt = "";
+      if (person.photo) thumb.src = person.photo;
+      const field = (key, label, placeholder) => {
+        const wrap = el("div", "field");
+        wrap.style.margin = "0";
+        const id = `person-${i}-${key}`;
+        const lab = el("label", null, `${label} (person ${n})`);
+        lab.htmlFor = id;
+        const input = el("input");
+        Object.assign(input, { type: "text", id, value: person[key], placeholder });
+        input.dataset.index = i;
+        input.dataset.key = key;
+        wrap.append(lab, input);
+        return wrap;
+      };
+      const actions = el("div", "person-actions");
+      const pick = el("label", "btn btn--small file-btn", person.photo ? "Change photo" : "Add photo");
+      const file = el("input");
+      Object.assign(file, { type: "file", accept: "image/*" });
+      file.setAttribute("aria-label", `${person.photo ? "Change" : "Add"} photo for person ${n}`);
+      file.addEventListener("change", () => setPhoto(i, file.files[0]));
+      pick.append(file);
+      actions.append(pick);
+      const btn = (text, label, fn, disabled) => {
+        const b = el("button", "btn btn--small", text);
+        b.type = "button";
+        b.setAttribute("aria-label", label);
+        b.disabled = !!disabled;
+        b.addEventListener("click", fn);
+        actions.append(b);
+      };
+      if (person.photo) btn("Remove photo", `Remove photo for person ${n}`, () => { person.photo = ""; commit(); renderPeopleEditor(); announce("Photo removed."); });
+      btn("↑", `Move person ${n} up`, () => movePerson(i, -1), i === 0);
+      btn("↓", `Move person ${n} down`, () => movePerson(i, 1), i === c.people.length - 1);
+      btn("Remove", `Remove person ${n}`, () => { c.people.splice(i, 1); commit(); renderPeopleEditor(); $("person-add").focus(); announce(`Removed person ${n}.`); });
+      li.append(thumb, field("slack", "Slack name", "@kev"), field("title", "Title", "Captain"), actions);
+      list.append(li);
+    });
+  };
+  const movePerson = (i, d) => {
+    const people = state.cards[state.selected].people;
+    [people[i], people[i + d]] = [people[i + d], people[i]];
+    commit(); renderPeopleEditor();
+    $("people-editor").children[i + d].querySelector(`[aria-label^="Move person ${i + d + 1} ${d < 0 ? "up" : "down"}"]`)?.focus();
+  };
+  const setPhoto = async (i, file) => {
+    if (!file) return;
+    const person = state.cards[state.selected].people[i];
+    const before = person.photo;
+    try { person.photo = await shrinkPhoto(file); }
+    catch { announce("Couldn't read that image. Try a JPEG or PNG."); return; }
+    if (!save()) { person.photo = before; announce("That photo didn't fit in this browser's storage. Try removing photos from other cards."); return; }
+    commit(); renderPeopleEditor();
+    announce(`Photo added for person ${i + 1}.`);
+  };
+  $("people-editor").addEventListener("input", (e) => {
+    const { index, key } = e.target.dataset;
+    if (!key) return;
+    state.cards[state.selected].people[index][key] = e.target.value;
+    commit();
+  });
+  $("person-add").addEventListener("click", () => {
+    const c = state.cards[state.selected];
+    c.people.push({ slack: "", title: c.people.length ? "Guild member" : "Captain", photo: "" });
+    commit(); renderPeopleEditor();
+    $(`person-${c.people.length - 1}-slack`).focus();
   });
 
   document.querySelectorAll("[data-click]").forEach((b) => b.addEventListener("click", () => $(b.dataset.click).click()));
