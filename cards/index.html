@@ -147,7 +147,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .card::after { content: ""; position: absolute; left: .22in; right: .22in; bottom: .14in; height: .035in; background: var(--c); }
-.card .title { grid-area: title; font: 700 14pt/1.2 var(--card-heading); text-transform: uppercase; margin: .02in 1.15in 0 0; min-height: .42in; overflow-wrap: anywhere; }
+.card .title { grid-area: title; font: 700 19pt/1.15 var(--card-heading); text-transform: uppercase; margin: .02in 1.15in 0 0; min-height: .42in; overflow-wrap: anywhere; }
 .card .logo { position: absolute; top: .14in; right: .22in; width: .95in; height: auto; }
 .card .notice { grid-area: notice; font-weight: 700; font-size: calc(var(--body-size) * 1.05); line-height: 1.25; margin: 0 0 .1in; }
 .card .notice::before { content: ""; display: inline-block; width: .85em; height: .85em; border-radius: 50%; background: #D7193F; vertical-align: -.1em; margin-right: .3em; }
@@ -174,7 +174,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 
 .card:not(.card--full) .qr-url { font-size: 6.5pt; }
 .card--full { --body-size: 15.5pt; --qr-w: 2.6in; --qr-h: 3.75in; --cta-1: 40pt; --cta-2: 20pt; }
-.card--full .title { font-size: 16pt; min-height: .5in; }
+.card--full .title { font-size: 23pt; min-height: .5in; }
 .card--full .logo { width: 1.05in; }
 
 .card--table { grid-template-areas: "title" "table" "body"; --body-size: 15pt; }
@@ -203,7 +203,8 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .file-btn:focus-within { outline: 3px solid var(--link); outline-offset: 2px; }
 .card--safety::after { display: none; }
-.card--safety .title { font-size: 12pt; color: #fff; }
+.card--safety .title { font-size: 16pt; color: #fff; }
+.card--safety.card--full .title { font-size: 19pt; }
 .card--safety .body { font-weight: 800; line-height: 1.2; }
 .card--safety .body li { margin-bottom: 1em; }
 .card--safety .qr-box { border: none; padding: .12in .12in .04in; }
