@@ -79,7 +79,7 @@ Write card copy following the style rules in `references/card-design-guide.md`:
 
 For maintenance cards, determine the right cadence by looking at the manufacturer's recommended intervals. Map tasks to weekly, monthly, or quarterly as appropriate. Not every machine needs all three — a simple tool might only need a weekly card.
 
-For safety cards, lead with the most critical rule. Use the red card format with large bold text. These should be readable from several feet away.
+For safety cards, lead with the most critical rule. Use the red card format with large text, and bold only the key words with `**double asterisks**`. These should be readable from several feet away.
 
 ### Step 4: Present and Iterate
 
@@ -153,7 +153,7 @@ Also show the JSON so the user can paste it with the page's **Paste cards** butt
 
 **Write for the person standing at the machine.** They're holding material, wearing safety glasses, maybe a little impatient. Every word must earn its place.
 
-**Safety is non-negotiable, everything else is guidance.** Safety cards use bold, large text, red backgrounds, and imperative language. But even safety copy should be calm, clear, and non-shaming per the Make Nashville voice. "Wear safety glasses -- flying debris risk" not "FAILURE TO WEAR EYE PROTECTION MAY RESULT IN INJURY." Other card types can be friendlier in tone.
+**Safety is non-negotiable, everything else is guidance.** Safety cards use large text, red backgrounds, and imperative language. But even safety copy should be calm, clear, and non-shaming per the Make Nashville voice. "Wear safety glasses -- flying debris risk" not "FAILURE TO WEAR EYE PROTECTION MAY RESULT IN INJURY." Other card types can be friendlier in tone.
 
 **Maintenance tasks should be completable by any oriented member.** If a task requires specialized knowledge, note that on the card ("Ask a shop lead for help with this step") or move it to a quarterly/annual schedule handled by leads.
 
