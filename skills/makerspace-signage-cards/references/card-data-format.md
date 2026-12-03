@@ -6,7 +6,7 @@ You're helping a Make Nashville member write signage cards for a machine or shop
 
 1. Find out what's needed. Ask only what you're missing:
    - Which machine or area (make and model if it matters, like `Jointer – 8" Powermatic`).
-   - Which cards: orientation, after every use, weekly/monthly/quarterly maintenance, safety, store, feedback, or skill up.
+   - Which cards: orientation, before every use, after every use, before & after every use, weekly/monthly/quarterly maintenance, safety, store, feedback, or skill up.
    - The Slack channel for questions (like #woodshop).
    - The go.makenashville.org link for each card's QR code, if they have one.
    - Whether the machine needs an orientation before use, or is open-use.
@@ -62,11 +62,11 @@ Output one JSON object with a `cards` array, in a single code block:
 
 Fields:
 
-- `type` (required): `orientation`, `after-every-use`, `weekly-maintenance`, `monthly-maintenance`, `quarterly-maintenance`, `safety`, `store`, `feedback`, or `skill-up`.
+- `type` (required): `orientation`, `before-every-use`, `after-every-use`, `before-after-every-use`, `weekly-maintenance`, `monthly-maintenance`, `quarterly-maintenance`, `safety`, `store`, `feedback`, or `skill-up`.
 - `subject`: just the machine or area name. The card maker adds the title prefix, like "ORIENTATION:" or "SAFETY:".
 - `size`: `full` (8.5 × 11 in) or `half` (8.5 × 5.5 in, two per page). Maintenance cards are always full, because they include a sign-off table.
 - `notice`: the bold line with a red dot under the title. For machines that need an orientation, use "Do not use until you have completed an orientation and tool access quiz." on orientation and skill-up cards. Leave it out for open-use areas. Don't add a 🔴; the card maker draws the dot.
-- `lines`: one string per point. A line that starts with an emoji uses the emoji as its bullet (use ⚠️ on safety cards, and an emoji per task on maintenance and after-every-use cards). Other lines get a round bullet. Never start a line with a hyphen or bullet character. Wrap a few key words in `**double asterisks**` for bold.
+- `lines`: one string per point. A line that starts with an emoji uses the emoji as its bullet (use ⚠️ on safety cards, and an emoji per task on maintenance, before-every-use, and after-every-use cards). On a before & after card, list the before checks first, then the after steps, and start the first of each with **Before:** or **After:**. Other lines get a round bullet. Never start a line with a hyphen or bullet character. Wrap a few key words in `**double asterisks**` for bold.
 - `footer`: italic note at the bottom. Separate paragraphs with `\n`. Optional.
 - `qrUrl`: full URL for the QR code, like `https://go.makenashville.org/jointer`. Leave it out if the member doesn't have one; they can add it in the card maker.
 - `cta1`, `cta2`: words under the QR code. Leave these out unless the member asks; the defaults are right.

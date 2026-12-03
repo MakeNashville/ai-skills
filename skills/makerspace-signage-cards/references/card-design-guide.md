@@ -5,6 +5,7 @@
 | Card Type | Hex | RGB | Use |
 |---|---|---|---|
 | Orientation | `#0099CC` | (0, 153, 204) | First-time machine use instructions |
+| Before / After Every Use | `#0099CC` | (0, 153, 204) | Pre-use checks, cleanup, or both on one card |
 | Maintenance | `#E8891E` | (232, 137, 30) | Weekly, monthly, quarterly upkeep |
 | Safety | `#CC2222` | (204, 34, 34) | Non-negotiable rules, solid background |
 | Store | `#2D9B3A` | (45, 155, 58) | Purchasing consumables |
@@ -63,6 +64,16 @@ ORIENTATION: [MACHINE NAME]
 🗑️ [Cleanup expectation]
 ```
 
+### Before Every Use
+```
+BEFORE EVERY USE: [MACHINE NAME]
+👀 [Inspection check]
+🦺 [PPE to put on]
+⚙️ [Setup step]
+🌬️ [Dust collection or ventilation on]
+*[Friendly reminder]*
+```
+
 ### After Every Use
 ```
 AFTER EVERY USE: [MACHINE NAME]
@@ -70,6 +81,16 @@ AFTER EVERY USE: [MACHINE NAME]
 🗑️ [Waste removal]
 🔌 [Shutdown step]
 📝 [Logging instruction]
+*[Friendly reminder]*
+```
+
+### Before & After Every Use
+```
+BEFORE & AFTER EVERY USE: [MACHINE NAME]
+👀 **Before:** [Inspection check]
+🦺 [PPE or setup step]
+🧹 **After:** [Cleanup task]
+🔌 [Shutdown step]
 *[Friendly reminder]*
 ```
 
