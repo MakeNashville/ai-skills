@@ -189,14 +189,15 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 
 .card--safety { background: var(--c); color: #fff; border-color: var(--c); --body-size: 19pt; }
 .card--safety.card--full { --body-size: 27pt; }
-.card .body .people { display: grid; grid-template-columns: repeat(auto-fill, 7.2em); gap: .7em 1em; margin: 0 0 .9em; padding: 0; list-style: none; overflow: hidden; }
+.card .body .people { display: grid; grid-template-columns: repeat(auto-fill, 9.5em); gap: .8em 1.1em; margin: 0 0 .9em; padding: 0; list-style: none; overflow: hidden; }
 .card .person { margin: 0; padding: 0; text-align: center; line-height: 1.2; }
 .card .person-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: .05in solid var(--c); border-radius: .08in; background: #eef6fa; margin-bottom: .3em; }
-.card .person-slack { display: block; font-weight: 700; font-size: .85em; overflow-wrap: anywhere; }
+.card .person-name { display: block; font-weight: 700; font-size: .95em; overflow-wrap: anywhere; }
+.card .person-slack { display: block; font-weight: 600; font-size: .8em; overflow-wrap: anywhere; }
 .card .person-title { display: block; font-size: .75em; overflow-wrap: anywhere; }
 .people-editor { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .6rem; }
 .people-editor > li { display: grid; grid-template-columns: 4rem 1fr; gap: .4rem .6rem; border: 1px solid var(--border); border-radius: 4px; padding: .5rem; }
-.people-editor .thumb { width: 4rem; height: 4rem; object-fit: cover; border-radius: 4px; background: var(--bg-alt); grid-row: span 3; }
+.people-editor .thumb { width: 4rem; height: 4rem; object-fit: cover; border-radius: 4px; background: var(--bg-alt); grid-row: span 4; }
 .people-editor .person-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem; }
 .file-btn { position: relative; overflow: hidden; }
 .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -473,7 +474,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
       lines: Array.isArray(c.lines) ? c.lines.map(String) : String(c.lines ?? "").split("\n"),
       after: Array.isArray(c.after) ? c.after.map(String) : String(c.after ?? "").split("\n"),
       people: Array.isArray(c.people) ? c.people.filter((p) => p && typeof p === "object").map((p) => ({
-        slack: String(p.slack ?? ""), title: String(p.title ?? ""),
+        name: String(p.name ?? ""), slack: String(p.slack ?? ""), title: String(p.title ?? ""),
         photo: /^data:image\/(jpeg|png|webp);base64,/.test(p.photo) ? p.photo : ""
       })) : [],
       footer: Array.isArray(c.footer) ? c.footer.join("\n") : String(c.footer ?? ""),
@@ -614,9 +615,10 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
         if (person.photo) {
           const img = el("img", "person-photo");
           img.src = person.photo;
-          img.alt = slackName(person.slack) || person.title || "Team member";
+          img.alt = person.name || slackName(person.slack) || person.title || "Team member";
           li.append(img);
         } else li.append(el("span", "person-photo"));
+        if (person.name) li.append(el("span", "person-name", person.name));
         if (person.slack) li.append(el("span", "person-slack", slackName(person.slack)));
         if (person.title) li.append(el("span", "person-title", person.title));
         grid.append(li);
@@ -1033,7 +1035,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     if (!title || !slugify(title)) { say("Add a name for this set, like Jointer."); return $("lib-title").focus(); }
     const cards = state.cards.map((c) => {
       const base = newCard(c.type);
-      const out = { ...c, people: c.people.map(({ photo, ...p }) => p).filter((p) => p.slack.trim() || p.title.trim()) };
+      const out = { ...c, people: c.people.map(({ photo, ...p }) => p).filter((p) => p.name.trim() || p.slack.trim() || p.title.trim()) };
       return Object.fromEntries(Object.entries(out).filter(([k, v]) =>
         !(v === "" || (Array.isArray(v) && !v.some((l) => typeof l !== "string" || l.trim())) || ((k === "cta1" || k === "cta2") && v === base[k]))));
     });
@@ -1108,7 +1110,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
       btn("↑", `Move person ${n} up`, () => movePerson(i, -1), i === 0);
       btn("↓", `Move person ${n} down`, () => movePerson(i, 1), i === c.people.length - 1);
       btn("Remove", `Remove person ${n}`, () => { c.people.splice(i, 1); commit(); renderPeopleEditor(); $("person-add").focus(); announce(`Removed person ${n}.`); });
-      li.append(thumb, field("slack", "Slack name", "@kev"), field("title", "Title", "Captain"), actions);
+      li.append(thumb, field("name", "Name", "Kevin"), field("slack", "Slack name", "@kev"), field("title", "Title", "Captain"), actions);
       list.append(li);
     });
   };
@@ -1136,9 +1138,9 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
   });
   $("person-add").addEventListener("click", () => {
     const c = state.cards[state.selected];
-    c.people.push({ slack: "", title: c.people.length ? "Guild member" : "Captain", photo: "" });
+    c.people.push({ name: "", slack: "", title: c.people.length ? "Guild member" : "Captain", photo: "" });
     commit(); renderPeopleEditor();
-    $(`person-${c.people.length - 1}-slack`).focus();
+    $(`person-${c.people.length - 1}-name`).focus();
   });
 
   document.querySelectorAll("[data-click]").forEach((b) => b.addEventListener("click", () => $(b.dataset.click).click()));
