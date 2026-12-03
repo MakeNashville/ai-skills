@@ -67,6 +67,13 @@ h3, legend { font-family: var(--font-heading); font-weight: 500; text-transform:
 .card-list .select { flex: 1; text-align: left; border: 1px solid var(--border); background: #fff; border-radius: 4px; padding: .45rem .6rem; font: .85rem var(--font-body); cursor: pointer; display: flex; gap: .5rem; align-items: center; color: var(--text); }
 .card-list .select[aria-current="true"] { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); font-weight: 600; }
 .swatch { width: .8rem; height: .8rem; border-radius: 2px; flex: none; }
+.type-hint { display: flex; gap: .5rem; align-items: baseline; margin: 0 0 .5rem; }
+.type-hint .swatch { transform: translateY(.1rem); }
+.legend { margin-bottom: .75rem; font-size: .85rem; }
+.legend summary { cursor: pointer; font-weight: 600; color: var(--link); }
+.legend ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.legend li { display: flex; gap: .5rem; align-items: baseline; }
+.legend .swatch { transform: translateY(.1rem); }
 .icon-btn { border: 1px solid var(--border); background: #fff; border-radius: 4px; width: 2rem; cursor: pointer; font-size: .9rem; color: var(--text); }
 .icon-btn:hover { background: var(--bg-alt); }
 .icon-btn[disabled] { opacity: .35; cursor: not-allowed; }
@@ -234,7 +241,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
         <div class="row">
           <div class="field">
             <label for="f-type">Type</label>
-            <select id="f-type" name="type"></select>
+            <select id="f-type" name="type" aria-describedby="f-type-hint"></select>
           </div>
           <div class="field">
             <label for="f-size">Size</label>
@@ -244,6 +251,11 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
             </select>
           </div>
         </div>
+        <p class="hint type-hint" id="f-type-hint"><span class="swatch" aria-hidden="true"></span><span></span></p>
+        <details class="legend">
+          <summary>What the colors mean</summary>
+          <ul id="color-legend"></ul>
+        </details>
         <div class="field">
           <label for="f-subject">Machine or area</label>
           <input type="text" id="f-subject" name="subject" placeholder="Electronics Lab">
@@ -344,15 +356,17 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 (() => {
   const ORIENTATION_NOTICE = "Do not use until you have completed an orientation and tool access quiz.";
   const TYPES = {
-    "orientation":           { label: "Orientation",           prefix: "Orientation",           color: "#0099CC", cta: ["Scan", "For details"], notice: ORIENTATION_NOTICE },
-    "after-every-use":       { label: "After every use",       prefix: "After every use",       color: "#0099CC", cta: ["Scan", "For more"] },
-    "weekly-maintenance":    { label: "Weekly maintenance",    prefix: "Weekly maintenance",    color: "#E8891E", cta: ["Scan", "For details"], table: ["Week of", "Notes"], rows: Array(8).fill("") },
-    "monthly-maintenance":   { label: "Monthly maintenance",   prefix: "Monthly maintenance",   color: "#E8891E", cta: ["Scan", "For details"], table: ["Month", "Issues"], rows: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
-    "quarterly-maintenance": { label: "Quarterly maintenance", prefix: "Quarterly maintenance", color: "#E8891E", cta: ["Scan", "For details"], table: ["Quarter", "Issues"], rows: ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec"] },
-    "safety":                { label: "Safety",                prefix: "Safety",                color: "#CC2222", cta: ["Document", "Incidents & near misses"] },
-    "store":                 { label: "Store",                 prefix: "Store",                 color: "#2D9B3A", cta: ["Scan", "To pay"] },
-    "feedback":              { label: "Feedback",              prefix: "Feedback",              color: "#9B40B0", cta: ["Scan", "To submit"] },
-    "skill-up":              { label: "Skill up",              prefix: "Skill up",              color: "#2B6CC4", cta: ["Scan", "For details"], notice: ORIENTATION_NOTICE }
+    "orientation":           { label: "Orientation",           prefix: "Orientation",           color: "#0099CC", colorName: "Light blue", use: "How to run the machine safely. Read before first use.", cta: ["Scan", "For details"], notice: ORIENTATION_NOTICE },
+    "before-every-use":      { label: "Before every use",      prefix: "Before every use",      color: "#0099CC", colorName: "Light blue", use: "Quick checks before you start.", cta: ["Scan", "For more"] },
+    "after-every-use":       { label: "After every use",       prefix: "After every use",       color: "#0099CC", colorName: "Light blue", use: "Cleanup and reset before you walk away.", cta: ["Scan", "For more"] },
+    "before-after-every-use": { label: "Before & after every use", prefix: "Before & after every use", color: "#0099CC", colorName: "Light blue", use: "Checks and cleanup together on one card.", cta: ["Scan", "For more"] },
+    "weekly-maintenance":    { label: "Weekly maintenance",    prefix: "Weekly maintenance",    color: "#E8891E", colorName: "Orange", use: "Upkeep on a schedule, with a sign-off table.", cta: ["Scan", "For details"], table: ["Week of", "Notes"], rows: Array(8).fill("") },
+    "monthly-maintenance":   { label: "Monthly maintenance",   prefix: "Monthly maintenance",   color: "#E8891E", colorName: "Orange", use: "Upkeep on a schedule, with a sign-off table.", cta: ["Scan", "For details"], table: ["Month", "Issues"], rows: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+    "quarterly-maintenance": { label: "Quarterly maintenance", prefix: "Quarterly maintenance", color: "#E8891E", colorName: "Orange", use: "Upkeep on a schedule, with a sign-off table.", cta: ["Scan", "For details"], table: ["Quarter", "Issues"], rows: ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec"] },
+    "safety":                { label: "Safety",                prefix: "Safety",                color: "#CC2222", colorName: "Red", use: "Rules that aren\u2019t optional. Solid red so it reads from across the shop.", cta: ["Document", "Incidents & near misses"] },
+    "store":                 { label: "Store",                 prefix: "Store",                 color: "#2D9B3A", colorName: "Green", use: "Buying consumables and paying for materials.", cta: ["Scan", "To pay"] },
+    "feedback":              { label: "Feedback",              prefix: "Feedback",              color: "#9B40B0", colorName: "Purple", use: "Report problems or share ideas.", cta: ["Scan", "To submit"] },
+    "skill-up":              { label: "Skill up",              prefix: "Skill up",              color: "#2B6CC4", colorName: "Dark blue", use: "Next-level techniques once you\u2019re oriented.", cta: ["Scan", "For details"], notice: ORIENTATION_NOTICE }
   };
   const STORAGE_KEY = "mn-signage-cards-v1";
   const $ = (id) => document.getElementById(id);
@@ -601,6 +615,9 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
   const fillForm = () => {
     const c = state.cards[state.selected];
     $("f-type").value = c.type;
+    const t = TYPES[c.type];
+    $("f-type-hint").firstChild.style.background = t.color;
+    $("f-type-hint").lastChild.textContent = `${t.colorName}: ${t.use}`;
     $("f-size").value = c.size;
     $("f-subject").value = c.subject;
     $("f-lines").value = c.lines.join("\n");
@@ -618,7 +635,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 
   const SHLINK = "https://go.makenashville.org";
   const KEY_STORAGE = "mn-shlink-key";
-  const SLUG_SUFFIX = { "safety": "-safety", "after-every-use": "-cleanup", "weekly-maintenance": "-maintenance", "monthly-maintenance": "-maintenance", "quarterly-maintenance": "-maintenance" };
+  const SLUG_SUFFIX = { "safety": "-safety", "before-every-use": "-checklist", "after-every-use": "-cleanup", "before-after-every-use": "-checklist", "weekly-maintenance": "-maintenance", "monthly-maintenance": "-maintenance", "quarterly-maintenance": "-maintenance" };
   const suggestSlug = (c) => {
     const base = c.subject.split(/\s[–—-]\s/)[0].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     return base ? base + (SLUG_SUFFIX[c.type] || "") : "";
@@ -685,6 +702,22 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
   const announce = (msg) => { $("status").textContent = msg; };
 
   Object.entries(TYPES).forEach(([k, v]) => $("f-type").append(new Option(v.label, k)));
+  const legend = new Map();
+  Object.values(TYPES).forEach((v) => {
+    const g = legend.get(v.color) || { name: v.colorName, labels: [], uses: [] };
+    g.labels.push(v.label);
+    if (!g.uses.includes(v.use)) g.uses.push(v.use);
+    legend.set(v.color, g);
+  });
+  legend.forEach((g, color) => {
+    const li = el("li");
+    const sw = el("span", "swatch"); sw.style.background = color; sw.setAttribute("aria-hidden", "true");
+    const text = el("span");
+    const name = el("strong"); name.textContent = `${g.name} (${g.labels.join(", ").toLowerCase()})`;
+    text.append(name, `: ${g.uses.join(" ")}`);
+    li.append(sw, text);
+    $("color-legend").append(li);
+  });
 
   $("card-form").addEventListener("input", (e) => {
     const c = state.cards[state.selected];

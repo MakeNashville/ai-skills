@@ -1,6 +1,6 @@
 ---
 name: makerspace-signage-cards
-description: "Convert equipment manuals, documentation, or informal notes into structured makerspace signage cards (orientation, after-every-use, maintenance, safety, store, feedback, skill-up). Use this skill whenever someone wants to create machine signs, equipment cards, shop signage, maintenance schedules, safety cards, or orientation guides for a makerspace, hackerspace, workshop, or shared fabrication space. Also trigger when the user uploads a PDF manual, spec sheet, or equipment documentation and wants to extract key info into printable card format. Trigger on phrases like 'make a card for', 'create signage for', 'write an orientation card', 'maintenance card', 'safety sign', or references to the MakeNashville card system."
+description: "Convert equipment manuals, documentation, or informal notes into structured makerspace signage cards (orientation, before-every-use, after-every-use, before-and-after-every-use, maintenance, safety, store, feedback, skill-up). Use this skill whenever someone wants to create machine signs, equipment cards, shop signage, maintenance schedules, safety cards, or orientation guides for a makerspace, hackerspace, workshop, or shared fabrication space. Also trigger when the user uploads a PDF manual, spec sheet, or equipment documentation and wants to extract key info into printable card format. Trigger on phrases like 'make a card for', 'create signage for', 'write an orientation card', 'maintenance card', 'safety sign', or references to the MakeNashville card system."
 ---
 
 # Makerspace Signage Card Creator
@@ -51,7 +51,7 @@ Don't assume; ask. The goal is to produce cards that reflect how *this specific 
 
 **Always ask:**
 
-1. **Which card types do you need?** (Orientation, After Every Use, Weekly/Monthly/Quarterly Maintenance, Safety, Store, Feedback, Skill Up — or all of them)
+1. **Which card types do you need?** (Orientation, Before Every Use, After Every Use, Before & After Every Use, Weekly/Monthly/Quarterly Maintenance, Safety, Store, Feedback, Skill Up — or all of them)
 2. **What's the Slack channel** for this equipment area? (e.g., #3dprint, #laser-maintenance, #woodshop)
 3. **Are there any shop-specific rules** that differ from the manufacturer's recommendations? (e.g., "we don't allow ABS on these printers" or "always use the dust collector even though the manual says it's optional")
 4. **What QR code URL** should the card point to? (e.g., go.makenashville.org/[shortlink])
