@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - cards/**
+      - library/**
       - voice/**
       - scripts/build-site.sh
       - skills/voice-of-make-nashville/**

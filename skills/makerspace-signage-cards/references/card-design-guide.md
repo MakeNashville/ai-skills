@@ -87,9 +87,11 @@ AFTER EVERY USE: [MACHINE NAME]
 ### Before & After Every Use
 ```
 BEFORE & AFTER EVERY USE: [MACHINE NAME]
-👀 **Before:** [Inspection check]
+BEFORE
+👀 [Inspection check]
 🦺 [PPE or setup step]
-🧹 **After:** [Cleanup task]
+AFTER
+🧹 [Cleanup task]
 🔌 [Shutdown step]
 *[Friendly reminder]*
 ```

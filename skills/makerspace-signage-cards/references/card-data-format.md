@@ -66,7 +66,8 @@ Fields:
 - `subject`: just the machine or area name. The card maker adds the title prefix, like "ORIENTATION:" or "SAFETY:".
 - `size`: `full` (8.5 × 11 in) or `half` (8.5 × 5.5 in, two per page). Maintenance cards are always full, because they include a sign-off table.
 - `notice`: the bold line with a red dot under the title. For machines that need an orientation, use "Do not use until you have completed an orientation and tool access quiz." on orientation and skill-up cards. Leave it out for open-use areas. Don't add a 🔴; the card maker draws the dot.
-- `lines`: one string per point. A line that starts with an emoji uses the emoji as its bullet (use ⚠️ on safety cards, and an emoji per task on maintenance, before-every-use, and after-every-use cards). On a before & after card, list the before checks first, then the after steps, and start the first of each with **Before:** or **After:**. Other lines get a round bullet. Never start a line with a hyphen or bullet character. Wrap a few key words in `**double asterisks**` for bold.
+- `lines`: one string per point. A line that starts with an emoji uses the emoji as its bullet (use ⚠️ on safety cards, and an emoji per task on maintenance, before-every-use, and after-every-use cards). Other lines get a round bullet. Never start a line with a hyphen or bullet character. Wrap a few key words in `**double asterisks**` for bold.
+- `after`: only on `before-after-every-use` cards. The after-use steps, same rules as `lines`. On those cards `lines` holds the before-use checks; the card maker shows them under **Before** and **After** headings.
 - `footer`: italic note at the bottom. Separate paragraphs with `\n`. Optional.
 - `qrUrl`: full URL for the QR code, like `https://go.makenashville.org/jointer`. Leave it out if the member doesn't have one; they can add it in the card maker.
 - `cta1`, `cta2`: words under the QR code. Leave these out unless the member asks; the defaults are right.

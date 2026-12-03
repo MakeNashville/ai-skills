@@ -1,0 +1,20 @@
+{
+  "title": "Drum Sander",
+  "area": "Woodshop",
+  "cards": [
+    {
+      "type": "orientation",
+      "size": "full",
+      "subject": "Drum Sander",
+      "notice": "Do not use until you have completed an orientation and tool access quiz.",
+      "lines": [
+        "Safety glasses and hearing protection on; dust collector running.",
+        "Inspect the drum. Abrasive must be firmly mounted.",
+        "**NO PINE.** Pitch gums the abrasive and chars stripes. No paint or finish stripping.",
+        "Let the conveyor pull stock through. Don't push."
+      ],
+      "footer": "Need help with depth or material?\nFind a Woodshop Guild member or Captain, or post in #woodshop.",
+      "qrUrl": "https://go.makenashville.org/drumsander"
+    }
+  ]
+}
