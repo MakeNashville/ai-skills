@@ -189,7 +189,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
 
 .card--safety { background: var(--c); color: #fff; border-color: var(--c); --body-size: 19pt; }
 .card--safety.card--full { --body-size: 27pt; }
-.card .body .people { display: grid; grid-template-columns: repeat(auto-fill, 9.5em); gap: .8em 1.1em; margin: 0 0 .9em; padding: 0; list-style: none; overflow: hidden; }
+.card .body .people { display: grid; grid-template-columns: repeat(auto-fill, 9em); gap: .6em .2in; margin: 0 0 .9em; padding: 0; list-style: none; overflow: hidden; }
 .card .person { margin: 0; padding: 0; text-align: center; line-height: 1.2; }
 .card .person-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: .05in solid var(--c); border-radius: .08in; background: #eef6fa; margin-bottom: .3em; }
 .card .person-name { display: block; font-weight: 700; font-size: .95em; overflow-wrap: anywhere; }
@@ -646,6 +646,39 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     return card;
   };
 
+  // Size team photos to the biggest square that fits the space left beside the QR code, keeping text readable.
+  const layoutPeople = (card) => {
+    const grid = card.querySelector(".people");
+    if (!grid) return;
+    const body = card.querySelector(".body");
+    const qr = body.querySelector(".qr");
+    const tiles = [...grid.children];
+    const n = tiles.length;
+    const b = body.getBoundingClientRect();
+    const scale = b.width / parseFloat(getComputedStyle(body).width);
+    grid.style.display = "none";
+    const rest = [...body.children].filter((e) => !e.matches(".qr, .qr-spacer, .people"));
+    const restH = rest.length ? rest[rest.length - 1].getBoundingClientRect().bottom - rest[0].getBoundingClientRect().top + 0.06 * b.height : 0;
+    grid.style.display = "";
+    const rowGap = parseFloat(getComputedStyle(grid).rowGap) * scale;
+    const colGap = parseFloat(getComputedStyle(grid).columnGap) * scale;
+    const width = b.width - (qr ? qr.getBoundingClientRect().width + 0.04 * b.width : 0);
+    const height = b.height - restH - parseFloat(getComputedStyle(grid).marginBottom) * scale;
+    const setCols = (cols, size) => { grid.style.gridTemplateColumns = `repeat(${cols}, ${Math.max(size, 0.08 * b.width) / scale}px)`; };
+    const textH = () => Math.max(...tiles.map((t) => t.getBoundingClientRect().height - t.firstElementChild.getBoundingClientRect().height));
+    const fit = (cols, size) => {
+      setCols(cols, size);
+      const rows = Math.ceil(n / cols);
+      return Math.min(size, (height - rows * textH() - rowGap * (rows - 1)) / rows);
+    };
+    let best = { size: 0, cols: 1 };
+    for (let cols = 1; cols <= n; cols++) {
+      const size = fit(cols, (width - colGap * (cols - 1)) / cols);
+      if (size > best.size) best = { size, cols };
+    }
+    setCols(best.cols, fit(best.cols, best.size));
+  };
+
   const fitText = (card) => {
     const body = card.querySelector(".body");
     let size = parseFloat(getComputedStyle(card).getPropertyValue("--body-size"));
@@ -694,7 +727,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
       pagesEl.append(wrap);
     });
     scalePreview();
-    document.fonts.ready.then(() => pagesEl.querySelectorAll(".card").forEach(fitText));
+    document.fonts.ready.then(() => pagesEl.querySelectorAll(".card").forEach((card) => { layoutPeople(card); fitText(card); }));
   };
 
   const renderList = () => {
@@ -1057,7 +1090,7 @@ dialog textarea { min-height: 16rem; font-family: ui-monospace, monospace; font-
     const src = URL.createObjectURL(file);
     img.onload = () => {
       const side = Math.min(img.naturalWidth, img.naturalHeight);
-      const size = Math.min(600, side);
+      const size = Math.min(900, side);
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = size;
       canvas.getContext("2d").drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
