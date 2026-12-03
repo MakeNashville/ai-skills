@@ -5,6 +5,7 @@
 | Card Type | Hex | RGB | Use |
 |---|---|---|---|
 | Orientation | `#0099CC` | (0, 153, 204) | First-time machine use instructions |
+| Captain & Guild | `#0099CC` | (0, 153, 204) | Who runs the area: photo, Slack name, and title per person |
 | Before / After Every Use | `#0099CC` | (0, 153, 204) | Pre-use checks, cleanup, or both on one card |
 | Maintenance | `#E8891E` | (232, 137, 30) | Weekly, monthly, quarterly upkeep |
 | Safety | `#CC2222` | (204, 34, 34) | Non-negotiable rules, solid background |
