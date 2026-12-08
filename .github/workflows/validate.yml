@@ -17,3 +17,28 @@ jobs:
       - run: claude plugin validate --strict .
       - name: Check the card library and site build
         run: scripts/build-site.sh _site
+
+  server:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: pw
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run server tests
+        working-directory: server
+        run: npm ci && npm test
+        env:
+          DATABASE_URL: postgres://postgres:pw@localhost:5432/postgres
