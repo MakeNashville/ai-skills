@@ -12,7 +12,7 @@ Reusable Claude Code skills for Make Nashville members. Browse the skills below 
 
 ## Web Tools
 
-The Signage Card Maker, the shared card library, and the voice guide live at [cards.makenashville.org](https://cards.makenashville.org/) (voice guide at [/voice](https://cards.makenashville.org/voice/)). Their code is in [MakeNashville/card-library](https://github.com/MakeNashville/card-library), which copies the voice skill and the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`) from this repo when it builds, so edits here reach the site within a day.
+The Signage Card Maker and the shared card library live at [cards.makenashville.org](https://cards.makenashville.org/). Their code is in [MakeNashville/card-library](https://github.com/MakeNashville/card-library), which copies the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`) from this repo when it builds, so edits here reach the site within a day.
 
 ## Installation
 
