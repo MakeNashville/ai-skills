@@ -13,7 +13,7 @@ Reusable Claude Code skills for Make Nashville members. Browse the skills below 
 ## Web Tools
 
 - **Signage Card Maker and card library** (`cards/`, `server/`): live at [cards.makenashville.org](https://cards.makenashville.org/), served by the Node service in `server/`. It turns card copy into print-ready signage in the Make Nashville template, with QR codes and go.makenashville.org short links. Members sign in with Slack to save cards to the shared library. Cards can come from the `makerspace-signage-cards` skill, or from any AI using the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`).
-- **Voice Guide** (`voice/`): setup steps for using the `voice-of-make-nashville` skill in ChatGPT, Gemini, Claude, and other AI tools, plus a downloadable Claude skill. Published to [makenashville.github.io/ai-skills/voice](https://makenashville.github.io/ai-skills/voice/) by `scripts/build-site.sh`, along with `voice.txt`, the skill zip, and `card-prompt.txt`. The Pages root redirects to the card maker. Run the script locally and serve `_site/` to preview.
+- **Voice Guide** (`voice/`): setup steps for using the `voice-of-make-nashville` skill in ChatGPT, Gemini, Claude, and other AI tools, plus a downloadable Claude skill. Live at [cards.makenashville.org/voice](https://cards.makenashville.org/voice/), served by the card library along with `voice.txt`, the skill zip, and `card-prompt.txt`. `scripts/build-site.sh` assembles these files with the card maker; the image build runs it. Run the script locally and serve `_site/` to preview.
 
 ## Run the card library locally
 
@@ -38,6 +38,8 @@ cd server && DATABASE_URL=postgres://postgres:pw@localhost:5432/postgres npm tes
 ```
 
 ## Installation
+
+This repo is private, so installing needs a GitHub account with access to the Make Nashville GitHub org, signed in to `gh` or git. Members without access can still use the voice guide and card prompt at [cards.makenashville.org](https://cards.makenashville.org/).
 
 Each skill is its own plugin in the `make-nashville` marketplace. In Claude Code, install the ones you want:
 
