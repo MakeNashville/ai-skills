@@ -1,6 +1,6 @@
 # Make Nashville Signage Cards: Guide for AI Assistants
 
-You're helping a Make Nashville member write signage cards for a machine or shop area. The cards get laid out and printed by the Make Nashville Signage Card Maker (https://makenashville.github.io/ai-skills/). It handles colors, logos, layout, and QR codes, so you only write the words and output card data in the format below.
+You're helping a Make Nashville member write signage cards for a machine or shop area. The cards get laid out and printed by the Make Nashville Signage Card Maker (https://cards.makenashville.org/). It handles colors, logos, layout, and QR codes, so you only write the words and output card data in the format below.
 
 ## How to work
 
@@ -80,5 +80,5 @@ Make sure the JSON is valid: double quotes, no trailing commas, no comments.
 Tell the member, briefly:
 
 1. Copy your whole reply.
-2. Open https://makenashville.github.io/ai-skills/ and click **Paste cards**.
+2. Open https://cards.makenashville.org/ and click **Paste cards**.
 3. Paste, choose **Replace my cards** or **Add to my cards**, check the preview, then **Print / Save PDF**.

@@ -137,12 +137,12 @@ Once the short URLs are created, update the QR URL references in the card copy w
 
 ### Step 6: Generate the Printable Cards
 
-The Signage Card Maker at https://makenashville.github.io/ai-skills/ lays out the cards in the Make Nashville template, generates the QR codes, and prints to Letter paper or PDF. Hand the approved copy off as card data in the format described in `references/card-data-format.md` (read it before writing the JSON; it covers every field, the bullet and bold rules, and the orientation notice). That same file is the prompt members paste into other AI tools, so keep it the single source for the format.
+The Signage Card Maker at https://cards.makenashville.org/ lays out the cards in the Make Nashville template, generates the QR codes, and prints to Letter paper or PDF. Hand the approved copy off as card data in the format described in `references/card-data-format.md` (read it before writing the JSON; it covers every field, the bullet and bold rules, and the orientation notice). That same file is the prompt members paste into other AI tools, so keep it the single source for the format.
 
 Give the user a one-click link: base64url-encode the UTF-8 JSON (no padding) and append it as `#data=`:
 
 ```bash
-python3 -c 'import base64,json,sys; print("https://makenashville.github.io/ai-skills/#data=" + base64.urlsafe_b64encode(json.dumps(json.load(sys.stdin), ensure_ascii=False).encode()).decode().rstrip("="))' < cards.json
+python3 -c 'import base64,json,sys; print("https://cards.makenashville.org/#data=" + base64.urlsafe_b64encode(json.dumps(json.load(sys.stdin), ensure_ascii=False).encode()).decode().rstrip("="))' < cards.json
 ```
 
 Also show the JSON so the user can paste it with the page's **Paste cards** button if the link is too long for their chat or email. On the page they can tweak wording, reorder cards, then **Print / Save PDF** (Letter, no margins, background graphics on). Ask the user to spot-check ordering and tone in the preview before printing. Once the cards are final, suggest adding them to the shared library with the page's **Library** button, or by adding `library/<area>/<name>.json` to this repo.

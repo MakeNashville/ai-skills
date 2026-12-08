@@ -12,11 +12,30 @@ Reusable Claude Code skills for Make Nashville members. Browse the skills below 
 
 ## Web Tools
 
-Published to [makenashville.github.io/ai-skills](https://makenashville.github.io/ai-skills/) by `scripts/build-site.sh`. Run it locally and serve `_site/` to preview.
+- **Signage Card Maker and card library** (`cards/`, `server/`): live at [cards.makenashville.org](https://cards.makenashville.org/), served by the Node service in `server/`. It turns card copy into print-ready signage in the Make Nashville template, with QR codes and go.makenashville.org short links. Members sign in with Slack to save cards to the shared library. Cards can come from the `makerspace-signage-cards` skill, or from any AI using the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`).
+- **Voice Guide** (`voice/`): setup steps for using the `voice-of-make-nashville` skill in ChatGPT, Gemini, Claude, and other AI tools, plus a downloadable Claude skill. Published to [makenashville.github.io/ai-skills/voice](https://makenashville.github.io/ai-skills/voice/) by `scripts/build-site.sh`, along with `voice.txt`, the skill zip, and `card-prompt.txt`. The Pages root redirects to the card maker. Run the script locally and serve `_site/` to preview.
 
-- **Signage Card Maker** (`cards/`): turns card copy into print-ready signage in the Make Nashville template, with QR codes and go.makenashville.org short links. Cards can come from the `makerspace-signage-cards` skill, or from any AI using the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`).
-- **Card Library** (`library/`): finished card sets, one JSON file per machine at `library/<area>/<name>.json`, in the card data format plus optional `title` and `area`. The card maker's **Library** button browses them and opens GitHub to submit new ones as a pull request. The build checks every file and writes `library/index.json`.
-- **Voice Guide** (`voice/`): setup steps for using the `voice-of-make-nashville` skill in ChatGPT, Gemini, Claude, and other AI tools, plus a downloadable Claude skill.
+## Run the card library locally
+
+Needs Node 22 and Docker.
+
+```
+docker run -d --name cards-db -e POSTGRES_PASSWORD=pw -p 5432:5432 postgres:16
+export DATABASE_URL=postgres://postgres:pw@localhost:5432/postgres
+export PUBLIC_URL=http://localhost:3000
+export SESSION_SECRET=$(openssl rand -hex 32)
+export PHOTO_DIR=/tmp/card-photos
+export DEV_FAKE_LOGIN=1
+cd server && npm install && npm start
+```
+
+`DEV_FAKE_LOGIN=1` skips Slack sign-in (the server refuses it when `NODE_ENV=production`). `PHOTO_DIR` stores photos on disk; production uses the `CARDS_S3_*` variables, and Slack sign-in needs `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, and `SLACK_TEAM_ID`. Then open http://localhost:3000.
+
+Run the tests against the same database:
+
+```
+cd server && DATABASE_URL=postgres://postgres:pw@localhost:5432/postgres npm test
+```
 
 ## Installation
 
