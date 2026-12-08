@@ -12,34 +12,9 @@ Reusable Claude Code skills for Make Nashville members. Browse the skills below 
 
 ## Web Tools
 
-- **Signage Card Maker and card library** (`cards/`, `server/`): live at [cards.makenashville.org](https://cards.makenashville.org/), served by the Node service in `server/`. It turns card copy into print-ready signage in the Make Nashville template, with QR codes and go.makenashville.org short links. Members sign in with Slack to save cards to the shared library. Cards can come from the `makerspace-signage-cards` skill, or from any AI using the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`).
-- **Voice Guide** (`voice/`): setup steps for using the `voice-of-make-nashville` skill in ChatGPT, Gemini, Claude, and other AI tools, plus a downloadable Claude skill. Live at [cards.makenashville.org/voice](https://cards.makenashville.org/voice/), served by the card library along with `voice.txt`, the skill zip, and `card-prompt.txt`. `scripts/build-site.sh` assembles these files with the card maker; the image build runs it. Run the script locally and serve `_site/` to preview.
-
-## Run the card library locally
-
-Needs Node 22 and Docker.
-
-```
-docker run -d --name cards-db -e POSTGRES_PASSWORD=pw -p 5432:5432 postgres:16
-export DATABASE_URL=postgres://postgres:pw@localhost:5432/postgres
-export PUBLIC_URL=http://localhost:3000
-export SESSION_SECRET=$(openssl rand -hex 32)
-export PHOTO_DIR=/tmp/card-photos
-export DEV_FAKE_LOGIN=1
-cd server && npm install && npm start
-```
-
-`DEV_FAKE_LOGIN=1` skips Slack sign-in (the server refuses it when `NODE_ENV=production`). `PHOTO_DIR` stores photos on disk; production uses the `CARDS_S3_*` variables, and Slack sign-in needs `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, and `SLACK_TEAM_ID`. Then open http://localhost:3000.
-
-Run the tests against the same database:
-
-```
-cd server && DATABASE_URL=postgres://postgres:pw@localhost:5432/postgres npm test
-```
+The Signage Card Maker, the shared card library, and the voice guide live at [cards.makenashville.org](https://cards.makenashville.org/) (voice guide at [/voice](https://cards.makenashville.org/voice/)). Their code is in [MakeNashville/card-library](https://github.com/MakeNashville/card-library), which copies the voice skill and the card prompt (`skills/makerspace-signage-cards/references/card-data-format.md`) from this repo when it builds, so edits here reach the site within a day.
 
 ## Installation
-
-This repo is private, so installing needs a GitHub account with access to the Make Nashville GitHub org, signed in to `gh` or git. Members without access can still use the voice guide and card prompt at [cards.makenashville.org](https://cards.makenashville.org/).
 
 Each skill is its own plugin in the `make-nashville` marketplace. In Claude Code, install the ones you want:
 
