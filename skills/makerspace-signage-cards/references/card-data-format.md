@@ -80,5 +80,5 @@ Make sure the JSON is valid: double quotes, no trailing commas, no comments.
 Tell the member, briefly:
 
 1. Copy your whole reply.
-2. Open https://cards.makenashville.org/ and click **Paste cards**.
-3. Paste, choose **Replace my cards** or **Add to my cards**, check the preview, then **Print / Save PDF**.
+2. Open https://cards.makenashville.org/library/ (sign in with Make Nashville Slack) and click **Import cards**.
+3. Paste, choose the shop and a name, and click **Save to library**. Then click **Open** to check the preview and **Print / Save PDF**.

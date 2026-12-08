@@ -145,7 +145,7 @@ Give the user a one-click link: base64url-encode the UTF-8 JSON (no padding) and
 python3 -c 'import base64,json,sys; print("https://cards.makenashville.org/#data=" + base64.urlsafe_b64encode(json.dumps(json.load(sys.stdin), ensure_ascii=False).encode()).decode().rstrip("="))' < cards.json
 ```
 
-Also show the JSON so the user can paste it with the page's **Paste cards** button if the link is too long for their chat or email. On the page they can tweak wording, reorder cards, then **Print / Save PDF** (Letter, no margins, background graphics on). Ask the user to spot-check ordering and tone in the preview before printing. Once the cards are final, suggest saving them to the shared library with the card maker's **Library** button (sign in with Slack).
+The site needs a Make Nashville Slack sign-in; the link survives it. Also show the JSON so the user can bring it in with **Import cards** on the **Browse library** page if the link is too long for their chat or email (that saves it to the shared library as a new set). In the card maker they can tweak wording, reorder cards, then **Print / Save PDF** (Letter, no margins, background graphics on). Ask the user to spot-check ordering and tone in the preview before printing. Once the cards are final, suggest saving them to the shared library with **Save to library**.
 
 ## Key Principles
 
